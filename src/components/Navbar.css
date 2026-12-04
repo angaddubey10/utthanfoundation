@@ -1,6 +1,5 @@
 .navbar {
   background: #0f2c6b;
-  padding: 1rem 0;
   position: fixed;
   width: 100%;
   top: 0;
@@ -9,6 +8,7 @@
 }
 
 .navbar-container {
+  min-height: var(--header-height);
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 2rem;
@@ -23,7 +23,7 @@
 }
 
 .navbar-logo .logo-image {
-  height: 60px;
+  height: 3.125rem;
   width: auto;
   display: block;
 }
@@ -49,6 +49,11 @@
   color: #fbbf24;
 }
 
+.navbar-menu a[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
 .menu-toggle {
   display: none;
   flex-direction: column;
@@ -69,14 +74,18 @@
 @media (max-width: 768px) {
   .menu-toggle {
     display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
     padding: 0.5rem;
   }
 
   .navbar-menu {
-    position: fixed;
+    position: absolute;
     visibility: hidden;
     left: 0;
-    top: 78px;
+    top: 100%;
     flex-direction: column;
     background: #1e3a8a;
     width: 100%;
@@ -91,6 +100,6 @@
   }
 
   .navbar-logo .logo-image {
-    height: 46px;
+    height: 2.75rem;
   }
 }

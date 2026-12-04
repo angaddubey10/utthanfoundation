@@ -13,7 +13,7 @@ const About = () => {
           </p>
           <p className="about-description">
             Our focused programmes are being prepared around individual mentorship,
-            college career sessions and responsible AI learning, with a tuition centre
+            a career guidance workshop for college students and responsible AI learning, with a tuition centre
             in development. We believe every learner deserves the opportunity to build
             confidence and make informed choices.
           </p>

@@ -1,8 +1,9 @@
 import { useState } from 'react';
+import { programmesPath } from '../data/programmes';
 import './Navbar.css';
 import logo from '../assets/logo/utthan-logo-horizontal-colour-reverse.png';
 
-const Navbar = () => {
+const Navbar = ({ isDirectory }: { isDirectory: boolean }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const toggleMenu = () => {
@@ -10,9 +11,9 @@ const Navbar = () => {
   };
 
   return (
-    <nav className="navbar">
+    <nav className="navbar" aria-label="Main navigation">
       <div className="navbar-container">
-        <a href="#home" className="navbar-logo">
+        <a href="/" className="navbar-logo">
           <img src={logo} alt="Utthan Foundation" className="logo-image" />
         </a>
         
@@ -25,10 +26,11 @@ const Navbar = () => {
         </button>
 
         <ul id="primary-menu" className={`navbar-menu ${isMenuOpen ? 'active' : ''}`}>
-          <li><a href="#home" onClick={() => setIsMenuOpen(false)}>Home</a></li>
-          <li><a href="#about" onClick={() => setIsMenuOpen(false)}>About Us</a></li>
-          <li><a href="#programs" onClick={() => setIsMenuOpen(false)}>Our Programmes</a></li>
-          <li><a href="#contact" onClick={() => setIsMenuOpen(false)}>Contact</a></li>
+          <li><a href="/" onClick={() => setIsMenuOpen(false)}>Home</a></li>
+          <li><a href="/#about" onClick={() => setIsMenuOpen(false)}>About Us</a></li>
+          <li><a href={programmesPath} aria-current={isDirectory ? 'page' : undefined}
+            onClick={() => setIsMenuOpen(false)}>Our Programmes</a></li>
+          <li><a href="/#contact" onClick={() => setIsMenuOpen(false)}>Contact</a></li>
         </ul>
       </div>
     </nav>

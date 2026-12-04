@@ -9,12 +9,19 @@
 }
 
 html {
+  --header-height: 4.25rem;
   scroll-behavior: smooth;
+}
+
+@media (max-width: 768px) {
+  html {
+    --header-height: 3.75rem;
+  }
 }
 
 section[id],
 main[id] {
-  scroll-margin-top: 110px;
+  scroll-margin-top: calc(var(--header-height) + 1rem);
 }
 
 :focus-visible {

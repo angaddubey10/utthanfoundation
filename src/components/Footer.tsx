@@ -1,7 +1,7 @@
 import './Footer.css';
 import { FaFacebookF, FaInstagram, FaLinkedinIn, FaXTwitter, FaYoutube } from 'react-icons/fa6';
 import logo from '../assets/logo/utthan-logo-horizontal-colour-reverse.png';
-import { programmeHref, programmes } from '../data/programmes';
+import { programmeHref, programmes, programmesPath } from '../data/programmes';
 
 const socialLinks = [
   { label: 'Facebook', href: 'https://www.facebook.com/utthanfoundatn', Icon: FaFacebookF },
@@ -29,10 +29,10 @@ const Footer = () => {
           <div className="footer-section">
             <h4>Quick Links</h4>
             <ul>
-              <li><a href="#home">Home</a></li>
-              <li><a href="#about">About Us</a></li>
-              <li><a href="#programs">Our Programmes</a></li>
-              <li><a href="#contact">Contact</a></li>
+              <li><a href="/">Home</a></li>
+              <li><a href="/#about">About Us</a></li>
+              <li><a href={programmesPath}>Our Programmes</a></li>
+              <li><a href="/#contact">Contact</a></li>
             </ul>
           </div>
 

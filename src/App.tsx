@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import About from './components/About'
@@ -7,34 +7,36 @@ import CoreValues from './components/CoreValues'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 import ProgrammePage from './components/ProgrammePage'
-import { programmeHref, programmes } from './data/programmes'
+import ProgrammeDirectory from './components/ProgrammeDirectory'
+import { directoryPath, programmeHref, programmes, programmesPath } from './data/programmes'
 import './App.css'
 
 function App() {
-  const [hash, setHash] = useState(window.location.hash)
   const mainRef = useRef<HTMLElement>(null)
-  const isProgrammeRoute = hash.startsWith('#/programmes/')
-  const programme = programmes.find((item) => programmeHref(item.slug) === hash)
+  const path = directoryPath(window.location.pathname)
+  const isHome = path === '/'
+  const isDirectory = path === programmesPath
+  const programme = programmes.find((item) => programmeHref(item.slug) === path)
 
   useEffect(() => {
-    const onHashChange = () => setHash(window.location.hash)
-    window.addEventListener('hashchange', onHashChange)
-    return () => window.removeEventListener('hashchange', onHashChange)
-  }, [])
-
-  useEffect(() => {
-    document.title = programme
-      ? `${programme.title} | Utthan Foundation`
-      : isProgrammeRoute ? 'Programme not found | Utthan Foundation' : 'Utthan Foundation'
-    if (isProgrammeRoute) {
-      mainRef.current?.focus({ preventScroll: true })
-      window.scrollTo({ top: 0, behavior: 'instant' })
-    } else if (hash) {
+    if (!isHome) return
+    const followHash = () => {
+      const { hash } = window.location
+      if (/^#\/programmes(?:\/|$)/.test(hash)) {
+        const slug = hash.slice('#/programmes'.length).replace(/^\/|\/$/g, '')
+        const match = programmes.find((item) => item.slug === slug || item.previousSlug === slug)
+        const destination = !slug ? programmesPath : match ? programmeHref(match.slug) : '/404.html'
+        window.location.replace(destination + window.location.search)
+        return
+      }
       const target = document.getElementById(hash.slice(1))
       target?.scrollIntoView()
       target?.focus({ preventScroll: true })
     }
-  }, [hash, isProgrammeRoute, programme])
+    followHash()
+    window.addEventListener('hashchange', followHash)
+    return () => window.removeEventListener('hashchange', followHash)
+  }, [isHome])
 
   return (
     <>
@@ -43,16 +45,9 @@ function App() {
         mainRef.current?.focus({ preventScroll: true })
         mainRef.current?.scrollIntoView()
       }}>Skip to content</a>
-      <Navbar />
+      <Navbar isDirectory={isDirectory} />
       <main id="main-content" ref={mainRef} tabIndex={-1}>
-        {isProgrammeRoute ? (
-          programme ? <ProgrammePage programme={programme} /> : (
-            <div className="programme-page programme-container">
-              <h1>Programme not found</h1>
-              <p>This programme link is not available. <a href="#programs">Explore our programmes</a>.</p>
-            </div>
-          )
-        ) : (
+        {isHome ? (
           <>
             <Hero />
             <About />
@@ -60,6 +55,11 @@ function App() {
             <CoreValues />
             <Contact />
           </>
+        ) : isDirectory ? <ProgrammeDirectory /> : programme ? <ProgrammePage programme={programme} /> : (
+          <div className="programme-page programme-container">
+            <h1>Page not found</h1>
+            <p>This link is not available. <a href={programmesPath}>Explore our programmes</a> or <a href="/">return home</a>.</p>
+          </div>
         )}
       </main>
       <Footer />

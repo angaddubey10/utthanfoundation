@@ -5,7 +5,7 @@ A responsive website for Utthan Foundation, with focused education and guidance 
 ## Features
 
 - **One-to-One Mentorship** - Planned individual guidance from volunteer professionals
-- **Career Guidance & Skill Development** - Proposed college seminars and online webinars
+- **Career Guidance Workshop** - A planned, free 60-minute college workshop exploring software development and testing
 - **AI Upskilling & Practical Applications** - Planned cross-subject, responsible AI learning
 - **Tuition Centre** - Academic learning support centre in development
 - 📱 **Fully Responsive** - Mobile-friendly design for all devices
@@ -58,17 +58,23 @@ The built files will be in the `dist` directory.
 
 ## Programme pages
 
-Programme content is shared by the homepage cards, detail pages and footer through
-`src/data/programmes.ts`. Detail pages use hash routes so GitHub Pages can serve direct
-links and refreshes without server rewrites:
+The homepage previews all four initiatives. `/programmes/` is the directory for comparing
+audiences, offers and current status. Directory cards lead with the title and status.
+On detail pages, section headings sit beside the text on desktop and above it on mobile.
+The breadcrumb links back to the directory. These views and the footer share `src/data/programmes.ts`.
 
-- `/#/programmes/one-to-one-mentorship`
-- `/#/programmes/career-guidance`
-- `/#/programmes/ai-upskilling`
-- `/#/programmes/tuition-centre`
+- `/programmes/one-to-one-mentorship/`
+- `/programmes/career-guidance-workshop/`
+- `/programmes/ai-upskilling/`
+- `/programmes/tuition-centre/`
 
-Existing homepage anchors (`#home`, `#about`, `#programs`, `#contact`) also work from
-detail pages. Email links open Gmail in a new tab with the Foundation recipient,
+The Vite build emits a directory index with its own title, description and sharing
+metadata for each route, so direct links and refreshes work on GitHub Pages without
+rewrites. The former `/programmes/career-guidance/` address and previous
+`/#/programmes/<slug>` links redirect to the corresponding current URL. Existing
+homepage anchors (`/#home`, `/#about`, `/#programs`, `/#contact`) remain available.
+
+Email links open Gmail in a new tab with the Foundation recipient,
 subject and an editable body prefilled. Programme messages are specific to student
 interest, volunteer roles, college/AI session requests or tuition enquiries. General
 contact links use a website enquiry template. Templates include contact-detail

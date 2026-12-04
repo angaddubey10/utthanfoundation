@@ -1,3 +1,4 @@
+import { programmesPath } from '../data/programmes';
 import './Hero.css';
 
 const Hero = () => {
@@ -11,7 +12,7 @@ const Hero = () => {
           how you can get involved.
         </p>
         <div className="hero-buttons">
-          <a href="#programs" className="btn btn-primary">Explore Our Programmes</a>
+          <a href={programmesPath} className="btn btn-primary">Explore Our Programmes</a>
           <a href="#contact" className="btn btn-secondary">Get in Touch</a>
         </div>
       </div>

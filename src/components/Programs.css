@@ -37,47 +37,80 @@
 }
 
 .program-card {
-  display: flex;
-  flex-direction: column;
-  color: inherit;
-  text-decoration: none;
+  position: relative;
   background: white;
-  border-radius: 20px;
-  overflow: hidden;
+  padding: clamp(1rem, 2.5vw, 1.75rem);
+  border-radius: 14px;
   border: 1px solid #dce3eb;
-  box-shadow: 0 4px 20px rgb(15 44 107 / 5%);
-  transition: transform 0.2s, box-shadow 0.2s;
 }
 
-.program-card:hover,
+.program-card-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(4.5rem, 9vw, 7rem);
+  align-items: start;
+  gap: 1rem;
+}
+
+.program-card-heading h2 {
+  margin-bottom: 0.5rem;
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  line-height: 1.3;
+}
+
+.programme-status {
+  display: inline-block;
+  width: fit-content;
+  padding: 0.15rem 0.6rem;
+  border-radius: 1rem;
+  color: #23523b;
+  background: #e7f2e9;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
 .program-card:focus-within {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 30px rgb(15 44 107 / 12%);
+  outline: 3px solid #0f2c6b;
+  outline-offset: 3px;
 }
 
-.program-card .programme-link {
-  text-decoration: underline;
+.program-card .programme-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
 }
 
-.program-card:hover .programme-link,
-.program-card:focus-visible .programme-link {
+.program-card:hover .programme-link {
   color: #236b37;
+}
+
+.programme-preview {
+  list-style: none;
+}
+
+.programme-preview li {
+  padding-left: 1.25rem;
+  border-left: 3px solid #2fa84f;
+}
+
+.programmes-browse {
+  margin-top: 2.5rem;
+  text-align: center;
 }
 
 .program-image {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
+  border-radius: 8px;
   background: #fff7e9;
 }
 
-.program-card-content {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  padding: 2rem;
+.programme-facts {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #dce3eb;
 }
 
 .program-title {
@@ -87,30 +120,19 @@
   margin-bottom: 1rem;
 }
 
-.program-description {
+.programme-preview p,
+.programme-facts dd {
   color: #475569;
   line-height: 1.7;
-  margin-bottom: 1.25rem;
 }
 
-.program-highlights {
-  list-style: none;
-  margin-bottom: 1.5rem;
+.programme-facts dt {
+  color: #253747;
+  font-weight: 700;
 }
 
-.program-highlights li {
-  color: #475569;
-  padding: 0.4rem 0;
-}
-
-.program-highlights li::before {
-  content: '';
-  display: inline-block;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #2fa84f;
-  margin-right: 0.7rem;
+.programme-facts dd + dt {
+  margin-top: 0.75rem;
 }
 
 .programme-link {
@@ -133,7 +155,4 @@
     grid-template-columns: 1fr;
   }
 
-  .program-card-content {
-    padding: 1.5rem;
-  }
 }
