@@ -36,6 +36,7 @@ export interface Programme {
 
 export const programmesPath = '/programmes/';
 const mentorshipSlug = 'one-on-one-mentorship';
+const workshopAudience = 'This workshop is for college students in any field, especially those in their first or second year.';
 export const programmeHref = (slug: string) => `${programmesPath}${slug}/`;
 export const directoryPath = (pathname: string) =>
   pathname.replace(/\/index\.html$/, '/').replace(/\/?$/, '/');
@@ -96,7 +97,7 @@ export const programmes: Programme[] = [
     title: 'Career Guidance Workshop',
     summary: 'Explore what software developers and testers do, try a short classroom activity, and choose a first project.',
     directorySummary: 'A free, 60-minute group workshop led by a working professional. Students compare two entry-level roles through one familiar example: a college event sign-up form.',
-    audience: 'First-year BTech, BCA and BSc Computer Science students, with an initial focus on government and under-resourced colleges in Uttar Pradesh, including Noida.',
+    audience: workshopAudience,
     status: 'Planned pilot',
     showStatusInHeader: false,
     image: '/images/programmes/career-guidance.webp',
@@ -115,7 +116,7 @@ export const programmes: Programme[] = [
       },
       {
         title: "Who it's for",
-        text: 'This workshop is for college students in any field, especially those in their first or second year. You might be deciding which roles to explore, or you might already have one in mind and want to understand the day-to-day work and the skills it takes.',
+        text: `${workshopAudience} You might be deciding which roles to explore, or you might already have one in mind and want to understand the day-to-day work and the skills it takes.`,
       },
       {
         title: 'What happens in the hour',
