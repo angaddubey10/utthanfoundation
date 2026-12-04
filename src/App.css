@@ -20,7 +20,8 @@ html {
 }
 
 section[id],
-main[id] {
+main[id],
+#enquiry-title {
   scroll-margin-top: calc(var(--header-height) + 1rem);
 }
 

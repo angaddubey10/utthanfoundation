@@ -1,6 +1,6 @@
 .programme-page {
   padding: calc(var(--header-height) + 1rem) 2rem 4rem;
-  background: white;
+  background: #fafbfd;
 }
 
 .programme-directory {
@@ -36,12 +36,9 @@
   margin-bottom: 1.5rem;
 }
 
-.programme-hero {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 3rem;
-  align-items: center;
-  padding-bottom: 3rem;
+.programme-overview {
+  max-width: 62ch;
+  padding-block: 1.5rem 2rem;
 }
 
 .programme-meta {
@@ -89,14 +86,34 @@
   display: grid;
   grid-template-columns: minmax(12rem, 1fr) minmax(0, 36rem);
   gap: clamp(2rem, 5vw, 4rem);
-  padding-block: 2rem;
-  border-top: 1px solid #ccd5dc;
+  padding: clamp(0.85rem, 2.5vw, 1.75rem);
 }
 
 .programme-section-body {
   max-width: 60ch;
   min-width: 0;
   font-size: 1.0625rem;
+}
+
+.programme-sections {
+  display: grid;
+  gap: 1rem;
+}
+
+.programme-hero + .programme-sections {
+  margin-top: 1.5rem;
+}
+
+.programme-hosting-prompt {
+  margin-top: 1rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.programme-hosting-prompt a {
+  color: #0f2c6b;
+  background: #e7f2e9;
+  text-underline-offset: 0.18em;
 }
 
 :where(.programme-page) h2 {
@@ -109,7 +126,6 @@
 .programme-section h2,
 .programme-enquiry h2 {
   font-size: clamp(1.45rem, 2vw, 1.8rem);
-  color: #1d3441;
   text-wrap: balance;
 }
 
@@ -141,21 +157,17 @@
 
 .programme-example {
   margin-top: 1rem;
-  padding: 0.85rem 1rem;
-  border-left: 3px solid #af741a;
-  background: #fff8e9;
 }
 
-.programme-example strong {
-  color: #70430b;
+.programme-example > strong {
+  color: #765b40;
 }
 
 .programme-agenda {
   width: 100%;
-  margin-top: 1rem;
   border-collapse: collapse;
   text-align: left;
-  color: #334155;
+  color: #475569;
   font-size: 1rem;
   line-height: 1.55;
 }
@@ -168,8 +180,8 @@
 }
 
 .programme-agenda th {
-  background: #eff3f7;
-  color: #243b53;
+  background: #f5f7fa;
+  color: #0f2c6b;
 }
 
 .programme-agenda th:first-child {
@@ -189,8 +201,6 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 3rem;
-  background: #edf5ef;
-  border-radius: 16px;
   margin-top: 1rem;
   padding: 2.5rem;
 }
@@ -198,6 +208,51 @@
 .programme-enquiry-note {
   font-size: 0.9rem;
   margin-top: 1rem;
+}
+
+.programme-primary-action {
+  position: relative;
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  gap: 0.25rem;
+}
+
+.enquiry-hint,
+.enquiry-hint button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.enquiry-hint button {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #0f2c6b;
+  font-size: 1.15rem;
+  cursor: pointer;
+}
+
+.enquiry-hint button:hover,
+.enquiry-hint button:focus-visible {
+  background: #eff3f7;
+}
+
+.enquiry-hint [role="tooltip"] {
+  position: absolute;
+  z-index: 1;
+  inset-inline-end: 0;
+  top: 100%;
+  width: min(100%, 16rem);
+  padding: 0.65rem 0.85rem;
+  border-radius: 8px;
+  background: #1e293b;
+  color: white;
+  font-size: 0.9rem;
+  line-height: 1.5;
 }
 
 .programme-enquiry p + p {
@@ -216,6 +271,25 @@
 .programme-actions .programme-link {
   margin-top: 0;
   overflow-wrap: anywhere;
+}
+
+.programme-hosting,
+.programme-hosting .programme-actions {
+  margin-top: 1rem;
+}
+
+.programme-hosting .programme-section-body > p + p {
+  margin-top: 0.75rem;
+}
+
+.programme-hosting .programme-actions {
+  gap: 0.5rem;
+}
+
+.programme-speaker-invitation {
+  margin-top: 1rem;
+  color: #475569;
+  line-height: 1.75;
 }
 
 .programme-button {
@@ -249,7 +323,6 @@
     padding-bottom: 3rem;
   }
 
-  .programme-hero,
   .programme-section,
   .programme-enquiry {
     grid-template-columns: minmax(0, 1fr);

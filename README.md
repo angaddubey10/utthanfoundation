@@ -60,8 +60,12 @@ The built files will be in the `dist` directory.
 
 The homepage previews all four initiatives. `/programmes/` is the directory for comparing
 audiences, offers and current status. Directory cards lead with the title and status.
-On detail pages, section headings sit beside the text on desktop and above it on mobile.
+Detail pages show the full-width title, programme illustration and introduction in that
+order on all screens. Subsequent section headings sit beside the text on desktop and above it on mobile.
 The breadcrumb links back to the directory. These views and the footer share `src/data/programmes.ts`.
+The Career Guidance Workshop hosting section keeps the college request button next to
+the hosting instructions, with a speaker volunteer link below the card. General email and
+phone enquiries remain available through the site's contact area.
 
 - `/programmes/one-to-one-mentorship/`
 - `/programmes/career-guidance-workshop/`

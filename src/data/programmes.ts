@@ -15,21 +15,22 @@ export interface Programme {
   audience: string;
   status: 'Planned' | 'Planned pilot' | 'In development';
   format?: string;
-  introductionHeading?: string;
-  introduction: string;
+  introduction?: string;
   image: string;
   imageAlt: string;
   sections: {
     title: string;
-    text: string;
+    text?: string;
+    enquiryLink?: string;
     items?: string[];
     ordered?: boolean;
-    agenda?: { minutes: number; label: string; activity?: string }[];
+    agenda?: { minutes: number; label: string; activity?: string; emphasis?: string }[];
     example?: string;
   }[];
   actions: EnquiryAction[];
-  enquiryNotes: string[];
-  enquiryTitle?: string;
+  enquiry:
+    | { kind: 'general'; notes: string[] }
+    | { kind: 'hosting'; title: string; details: { label: string; text: string }[] };
 }
 
 export const programmesPath = '/programmes/';
@@ -84,7 +85,7 @@ export const programmes: Programme[] = [
         messagePrompt: 'SHARE YOUR BACKGROUND AND HOW YOU CAN HELP',
       },
     ],
-    enquiryNotes: ['Tell us whether you are a student or prospective mentor, your interests and your general availability. Please do not email sensitive personal records.'],
+    enquiry: { kind: 'general', notes: ['Tell us whether you are a student or prospective mentor, your interests and your general availability. Please do not email sensitive personal records.'] },
   },
   {
     slug: 'career-guidance-workshop',
@@ -95,52 +96,55 @@ export const programmes: Programme[] = [
     audience: 'First-year BTech, BCA and BSc Computer Science students, with an initial focus on government and under-resourced colleges in Uttar Pradesh, including Noida.',
     status: 'Planned pilot',
     format: 'Free · 60 minutes · About 30–40 students',
-    introductionHeading: 'What the workshop is',
-    introduction: 'A working professional leads first-year students through a hands-on group session about two entry-level roles: software developer and software tester. Using a college event sign-up form, students explore how each role approaches the same task, ask questions and choose a small project to try over the next two weeks.',
     image: '/images/programmes/career-guidance.webp',
     imageAlt: 'Illustration of a professional answering questions from a group of Indian college students.',
     sections: [
       {
+        title: 'What the workshop is',
+        text: 'An industry professional leads a group session on entry-level roles that relate to what students are studying. Using a practical example, the speaker shows what people in each role do day to day, then answers students’ questions about the work and how to get started. Students choose one role to explore and a small project to try over the next two weeks.',
+        enquiryLink: 'Hosting this at your college? See hosting details',
+      },
+      {
         title: "Who it's for",
-        text: 'If you are in your first year of BTech, BCA or BSc Computer Science and are unsure which role to explore or what to practise first, this workshop is for you. The pilot focuses on government and under-resourced colleges in Uttar Pradesh, including Noida. All you need is pen and paper; no laptop or coding experience is needed.',
+        text: 'This workshop is for college students in any field, especially those in their first or second year. You might be deciding which roles to explore, or you might already have one in mind and want to understand the day-to-day work and the skills it takes.',
       },
       {
         title: 'What happens in the hour',
-        text: 'The same college event sign-up form runs through the discussion and the exercise.',
         agenda: [
-          { minutes: 5, label: 'Meet the speaker', activity: 'A quick show of hands helps them find out what students already know about the two roles.' },
-          { minutes: 20, label: 'Walk through the form together', activity: 'What information does it need? What happens if the last seat is taken or someone registers twice? See how a developer and a tester approach the same questions.' },
-          { minutes: 15, label: 'Work in pairs', activity: 'Choose one rule, sketch how it should work, and write two examples to check it. For instance: a first registration gets a confirmation; a duplicate does not reserve another seat.' },
-          { minutes: 10, label: 'Ask the speaker', activity: 'Discuss day-to-day work and the skills worth practising first.' },
-          { minutes: 5, label: 'Choose a next step', activity: 'Write down one role, one skill and one small project to try in the next two weeks.' },
-          { minutes: 5, label: 'Flex time for transitions' },
+          { minutes: 5, label: 'Meet the speaker', activity: 'Hear what the speaker does. A quick show of hands tells them which roles you already know.', emphasis: 'Post questions anonymously and vote for others throughout the session.' },
+          { minutes: 20, label: 'Walk through an example', activity: 'See how two roles tackle one task: a developer builds an event sign-up form, and a tester checks it.' },
+          { minutes: 15, label: 'Work in pairs', activity: 'Pick one role and sketch how you’d handle part of the task with a partner.' },
+          { minutes: 5, label: 'Choose a next step', activity: 'Choose one role, one skill and a small project to try over the next two weeks.' },
+          { minutes: 15, label: 'Ask the speaker', activity: 'The speaker starts with the most-voted questions and makes time for follow-ups.' },
         ],
       },
       {
         title: 'What students take away',
-        text: 'Each student keeps a note that answers three prompts: “One role I want to explore, one skill it uses, and one small project I’ll try.”',
-        example: '“I want to explore software testing. I’ll practise writing test cases by listing five ways to check my college library’s book-renewal process.”',
-        items: ['This is a single group session. Faculty can offer a follow-up discussion, but students do not need to submit their project to Utthan.'],
+        text: 'You’ll leave with a plan of your own: one role you want to explore, one skill to practise and a small project to try over the next two weeks.',
+        example: '“I want to explore event coordination. To practise scheduling, I’ll draft a timetable for our next college event, with a time and a person responsible for each activity.”',
       },
     ],
     actions: [
       {
         label: 'Request a workshop for your college',
         message: 'I would like to discuss hosting the Career Guidance Workshop at our college.',
-        messagePrompt: 'SHARE YOUR COLLEGE AND LOCATION, COURSE AND YEAR, APPROXIMATE GROUP SIZE, AND PREFERRED LANGUAGE OR FORMAT',
+        messagePrompt: 'SHARE YOUR COLLEGE NAME AND LOCATION, COURSE AND YEAR, AND APPROXIMATE GROUP SIZE',
       },
       {
         label: 'Volunteer as a speaker',
         message: 'I would like to volunteer as a speaker for the Career Guidance Workshop.',
-        messagePrompt: 'SHARE YOUR EXPERIENCE IN SOFTWARE DEVELOPMENT OR TESTING, LANGUAGES AND AVAILABILITY',
+        messagePrompt: 'SHARE YOUR PROFESSIONAL EXPERIENCE, LANGUAGES AND AVAILABILITY',
       },
     ],
-    enquiryTitle: 'How a college can host it',
-    enquiryNotes: [
-      'Utthan coordinates the speaker and materials, subject to availability. The college nominates a faculty contact, brings the student group together and arranges a room with a board or projector.',
-      'The proposed format is in person. A speaker can join online if students are together with a faculty facilitator. The language can be Hindi, English or a mix, depending on the group and speaker.',
-      'To enquire, share your college and location, course and year, approximate group size, and preferred language or format. A request is not a confirmed booking.',
-    ],
+    enquiry: {
+      kind: 'hosting',
+      title: 'How your college can host a workshop',
+      details: [
+        { label: 'What Utthan arranges', text: 'We coordinate the speaker and provide the workshop materials.' },
+        { label: 'What your college arranges', text: 'Choose a student or faculty member to coordinate the workshop, get permission from the college administration and arrange a room for the group. A projector is helpful but optional. The speaker can join in person or online.' },
+        { label: 'What to include in your request', text: 'Tell us your college name and location, the students’ course and year, and roughly how many will attend.' },
+      ],
+    },
   },
   {
     slug: 'ai-upskilling',
@@ -184,7 +188,7 @@ export const programmes: Programme[] = [
         messagePrompt: 'SHARE YOUR EXPERIENCE AND AI TOPICS YOU CAN TEACH',
       },
     ],
-    enquiryNotes: ['Share the subject area, learner group, preferred format and available devices or internet access. Facilitators can tell us about their practical teaching experience.'],
+    enquiry: { kind: 'general', notes: ['Share the subject area, learner group, preferred format and available devices or internet access. Facilitators can tell us about their practical teaching experience.'] },
   },
   {
     slug: 'tuition-centre',
@@ -216,6 +220,6 @@ export const programmes: Programme[] = [
         messagePrompt: 'DESCRIBE THE LEARNING SUPPORT YOU NEED OR YOUR QUESTIONS',
       },
     ],
-    enquiryNotes: ['Let us know what learning support you are looking for. Please avoid sending sensitive student information or documents.'],
+    enquiry: { kind: 'general', notes: ['Let us know what learning support you are looking for. Please avoid sending sensitive student information or documents.'] },
   },
 ];
