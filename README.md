@@ -1,13 +1,13 @@
 # Utthan Foundation Website
 
-A responsive website for Utthan Foundation, with focused education and guidance initiatives in preparation.
+A responsive website for Utthan Foundation’s education and guidance programmes.
 
 ## Features
 
-- **One-to-One Mentorship** - Planned individual guidance from volunteer professionals
-- **Career Guidance Workshop** - A planned, free 60-minute college workshop exploring software development and testing
-- **AI Upskilling & Practical Applications** - Planned cross-subject, responsible AI learning
-- **Tuition Centre** - Academic learning support centre in development
+- **One-on-One Mentorship** - Students work with the same volunteer mentor on career goals over several months
+- **Career Guidance Workshop** - A free, 60-minute college workshop exploring entry-level roles
+- **Build Your AI Skills** - Interactive group sessions where learners share questions, try AI tools together and compare results with guidance from an AI expert
+- **Community Education Centre** - In-person evening learning support for schoolchildren whose families cannot afford private tuition
 - 📱 **Fully Responsive** - Mobile-friendly design for all devices
 - 🎨 **Modern UI** - Clean, accessible interface with smooth animations
 
@@ -59,7 +59,7 @@ The built files will be in the `dist` directory.
 ## Programme pages
 
 The homepage previews all four initiatives. `/programmes/` is the directory for comparing
-audiences, offers and current status. Directory cards lead with the title and status.
+who each programme is for and what it covers. Directory cards lead with the programme title.
 Detail pages show the full-width title, programme illustration and introduction in that
 order on all screens. Subsequent section headings sit beside the text on desktop and above it on mobile.
 The breadcrumb links back to the directory. These views and the footer share `src/data/programmes.ts`.
@@ -69,24 +69,27 @@ phone enquiries remain available through the site's contact area.
 
 - `/programmes/one-on-one-mentorship/`
 - `/programmes/career-guidance-workshop/`
-- `/programmes/ai-upskilling-and-practical-applications/`
+- `/programmes/ai-upskilling/`
 - `/programmes/tuition-center/`
 
 The Vite build emits a directory index with its own title, description and sharing
 metadata for each route, so direct links and refreshes work on GitHub Pages without
-rewrites. The former `one-to-one-mentorship`, `career-guidance`, `ai-upskilling`
+rewrites. The former `one-to-one-mentorship`, `career-guidance`, `ai-upskilling-and-practical-applications`
 and `tuition-centre` paths under `/programmes/`, as well as previous
 `/#/programmes/<slug>` links, redirect to the corresponding current URL. Existing
 homepage anchors (`/#home`, `/#about`, `/#programs`, `/#contact`) remain available.
 
-Email links open Gmail in a new tab with the Foundation recipient,
-subject and an editable body prefilled. Programme messages are specific to student
-interest, volunteer roles, college/AI session requests or tuition enquiries. General
+On phones, email links use `mailto:` to ask the device's email app to open a draft.
+This can be Gmail if the visitor has selected it, another email app, or an app chooser.
+Each mobile action also offers **Use Gmail in browser** if no mail app is configured.
+Desktop links continue to open Gmail in a new tab. Both options prefill the same
+Foundation recipient, subject and editable message. Programme messages are specific to student
+interest, volunteer roles, college/AI session requests or family enquiries about local evening classes. General
 contact links use a website enquiry template. Templates include contact-detail
 placeholders for name, phone/WhatsApp and one context-specific message; visitors
 review and send the message themselves. Bracketed uppercase prompts identify what
 to fill in; Gmail compose URLs prefill plain text, not rich-text bold formatting.
-Links use Gmail's `tf=cm` prefilled compose view. Gmail controls the composer layout;
+Browser links use Gmail's `tf=cm` prefilled compose view. Gmail controls the composer layout;
 this may appear as a standalone page rather than an inbox dialog.
 Gmail sign-in may be required; prefilled compose links may not work
 in every mobile browser. There is no submission backend or confirmed booking.
@@ -154,7 +157,7 @@ This project is licensed under the MIT License.
 
 For questions or support, please contact:
 - Email: hello.utthanfoundation@gmail.com
-- Website: [Coming Soon]
+- Website: https://utthanfoundation.org/
 
 ---
 

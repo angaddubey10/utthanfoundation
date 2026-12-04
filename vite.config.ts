@@ -3,12 +3,12 @@ import react from '@vitejs/plugin-react'
 import { directoryPath, programmeHref, programmes, programmesPath } from './src/data/programmes'
 
 const pages = [
-  { path: '/', title: 'Utthan Foundation', description: "Explore Utthan Foundation's planned mentorship, career guidance and AI learning programmes, and a tuition centre in development." },
-  { path: programmesPath, title: 'Our Programmes | Utthan Foundation', description: 'Compare our education and guidance initiatives, who they are for, what is planned and how to express interest.' },
+  { path: '/', title: 'Utthan Foundation', description: "Explore Utthan Foundation's programmes in mentorship, career guidance, practical AI learning and academic support." },
+  { path: programmesPath, title: 'Our Programmes | Utthan Foundation', description: 'Explore our education and guidance programmes, who they are for, what they cover and how to enquire.' },
   ...programmes.map((p) => ({
     path: programmeHref(p.slug),
     title: `${p.title} | Utthan Foundation`,
-    description: `${p.status}: ${p.summary}`,
+    description: p.summary,
   })),
 ]
 const notFound = { path: '/404.html', title: 'Page not found | Utthan Foundation', description: 'This page is not available. Browse our programmes or return to the homepage.' }

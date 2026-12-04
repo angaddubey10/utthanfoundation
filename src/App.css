@@ -40,6 +40,19 @@ main[id],
   white-space: nowrap;
 }
 
+.email-app-options {
+  display: block;
+  margin-top: 0.3rem;
+  color: #475569;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.email-app-options a {
+  color: #0f2c6b;
+  text-underline-offset: 0.2em;
+}
+
 .skip-link {
   position: fixed;
   top: -100px;

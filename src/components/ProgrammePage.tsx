@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { FaCircleInfo } from 'react-icons/fa6';
-import { enquiryHref, programmeHref, programmes } from '../data/programmes';
+import { enquiryDraft, programmeHref, programmes } from '../data/programmes';
 import type { Programme } from '../data/programmes';
-import { contactEmail, generalContactHref } from '../data/contact';
+import { contactEmail, generalContactDraft } from '../data/contact';
+import EmailDraftLink from './EmailDraftLink';
 import ProgrammeBreadcrumb from './ProgrammeBreadcrumb';
 import './ProgrammePage.css';
 
@@ -41,7 +42,7 @@ function EnquiryHint() {
         <FaCircleInfo aria-hidden="true" />
       </button>
       <span id="enquiry-hint-text" role="tooltip" hidden={!open}>
-        Opens a draft in Gmail. You can review it before sending.
+        Opens a prefilled email draft for you to review before sending.
       </span>
     </span>
   );
@@ -50,10 +51,9 @@ function EnquiryHint() {
 function PrimaryEnquiryAction({ programme, withHint }: { programme: Programme; withHint: boolean }) {
   const action = programme.actions[0];
   const link = (
-    <a className="programme-button" href={enquiryHref(programme.title, action)}
-      target="_blank" rel="noopener noreferrer">
-      {action.label}<span className="sr-only"> (opens Gmail in a new tab)</span>
-    </a>
+    <EmailDraftLink className="programme-button" draft={enquiryDraft(programme.title, action)}>
+      {action.label}
+    </EmailDraftLink>
   );
   return withHint ? <div className="programme-primary-action">{link}<EnquiryHint /></div> : link;
 }
@@ -61,11 +61,9 @@ function PrimaryEnquiryAction({ programme, withHint }: { programme: Programme; w
 function ProgrammeEnquiry({ programme }: { programme: Programme }) {
   const { enquiry } = programme;
   const secondaryLinks = programme.actions.slice(1).map((action) => (
-    <a key={action.label} className="programme-link" href={enquiryHref(programme.title, action)}
-      target="_blank" rel="noopener noreferrer">
-      {action.label}{enquiry.kind === 'hosting' && <span aria-hidden="true">&nbsp;&rarr;</span>}
-      <span className="sr-only"> (opens Gmail in a new tab)</span>
-    </a>
+    <EmailDraftLink key={action.label} className="programme-link" draft={enquiryDraft(programme.title, action)}>
+      {action.label}{enquiry.kind === 'invitation' && <span aria-hidden="true">&nbsp;&rarr;</span>}
+    </EmailDraftLink>
   ));
   const actions = (
     <div className="programme-actions">
@@ -73,19 +71,17 @@ function ProgrammeEnquiry({ programme }: { programme: Programme }) {
       {enquiry.kind === 'general' && (
         <>
           {secondaryLinks}
-          <a className="programme-link" href={generalContactHref} target="_blank" rel="noopener noreferrer">
-            {contactEmail}<span className="sr-only"> (opens Gmail in a new tab)</span>
-          </a>
+          <EmailDraftLink className="programme-link" draft={generalContactDraft}>{contactEmail}</EmailDraftLink>
           <a className="programme-link" href="tel:+919452784478">Call +91-9452-784478</a>
         </>
       )}
     </div>
   );
 
-  if (enquiry.kind === 'hosting') {
+  if (enquiry.kind === 'invitation') {
     return (
       <>
-        <section className="programme-section programme-hosting" aria-labelledby="enquiry-title">
+        <section className="programme-section programme-invitation" aria-labelledby="enquiry-title">
           <h2 id="enquiry-title" tabIndex={-1}>{enquiry.title}</h2>
           <div className="programme-section-body">
             {enquiry.details.map(({ label, text }) => <p key={label}><strong>{label}:</strong> {text}</p>)}
@@ -93,8 +89,8 @@ function ProgrammeEnquiry({ programme }: { programme: Programme }) {
           </div>
         </section>
         {secondaryLinks.length > 0 && (
-          <p className="programme-speaker-invitation">
-            Working professional? Share your experience with students. {secondaryLinks}
+          <p className="programme-volunteer-invitation">
+            {enquiry.volunteerPrompt} {secondaryLinks}
           </p>
         )}
       </>
@@ -108,8 +104,8 @@ function ProgrammeEnquiry({ programme }: { programme: Programme }) {
         <h2 id="enquiry-title" tabIndex={-1}>Help shape the next step</h2>
         {enquiry.notes.map((note) => <p key={note}>{note}</p>)}
         <p className="programme-enquiry-note">
-          These links open Gmail in a new tab with a prefilled message. Sign-in may be required.
-          Replace the bracketed details before sending and avoid sensitive personal records.
+          These links open an editable email draft. Replace the bracketed details before sending
+          and avoid sensitive personal records.
           Enquiries are not confirmed bookings or enrolments.
         </p>
       </div>
@@ -123,11 +119,6 @@ const ProgrammePage = ({ programme }: { programme: Programme }) => (
     <div className="programme-container programme-detail">
       <ProgrammeBreadcrumb title={programme.title} />
       <header className="programme-hero">
-        {programme.showStatusInHeader !== false && (
-          <p className="programme-meta">
-            <span className="programme-status"><span className="sr-only">Status: </span>{programme.status}</span>
-          </p>
-        )}
         <h1>{programme.title}</h1>
         <img src={programme.image} alt={programme.imageAlt} width="1200" height="675" />
       </header>
@@ -144,7 +135,7 @@ const ProgrammePage = ({ programme }: { programme: Programme }) => (
             <div className="programme-section-body">
               {section.text && <p>{section.text}</p>}
               {section.enquiryLink && (
-                <p className="programme-hosting-prompt">
+                <p className="programme-enquiry-prompt">
                   <a href="#enquiry-title">{section.enquiryLink} <span aria-hidden="true">&darr;</span></a>
                 </p>
               )}

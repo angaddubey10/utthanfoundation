@@ -1,5 +1,6 @@
 import './Contact.css';
-import { contactEmail, generalContactHref } from '../data/contact';
+import { contactEmail, generalContactDraft } from '../data/contact';
+import EmailDraftLink from './EmailDraftLink';
 
 const Contact = () => {
   return (
@@ -16,11 +17,9 @@ const Contact = () => {
               <div className="info-icon">📬</div>
               <h3>Email Us</h3>
               <p>
-                <a href={generalContactHref} target="_blank" rel="noopener noreferrer">
-                  {contactEmail}<span className="sr-only"> (opens Gmail in a new tab)</span>
-                </a>
+                <EmailDraftLink draft={generalContactDraft}>{contactEmail}</EmailDraftLink>
               </p>
-              <p>Opens Gmail with an editable website enquiry. Sign-in may be required.</p>
+              <p>Review the prefilled enquiry before sending. Gmail in your browser may require sign-in.</p>
             </div>
 
             <div className="info-card">

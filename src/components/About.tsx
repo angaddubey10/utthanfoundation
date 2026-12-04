@@ -12,9 +12,8 @@ const About = () => {
             empowerment, we aim to widen access to learning and professional guidance.
           </p>
           <p className="about-description">
-            Our focused programmes are being prepared around individual mentorship,
-            a career guidance workshop for college students and responsible AI learning, with a tuition centre
-            in development. We believe every learner deserves the opportunity to build
+            Our programmes focus on individual mentorship, career guidance for college
+            students, responsible AI use and academic support. We believe every learner deserves the opportunity to build
             confidence and make informed choices.
           </p>
         </div>

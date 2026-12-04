@@ -1,4 +1,4 @@
-import { emailBody, gmailComposeHref } from './contact';
+import { emailBody, type EmailDraft } from './contact';
 
 interface EnquiryAction {
   label: string;
@@ -13,8 +13,6 @@ export interface Programme {
   summary: string;
   directorySummary?: string;
   audience: string;
-  status: 'Planned' | 'Planned pilot' | 'In development';
-  showStatusInHeader?: boolean;
   introduction?: string;
   image: string;
   imageAlt: string;
@@ -31,65 +29,74 @@ export interface Programme {
   actions: EnquiryAction[];
   enquiry:
     | { kind: 'general'; notes: string[] }
-    | { kind: 'hosting'; title: string; details: { label: string; text: string }[] };
+    | { kind: 'invitation'; title: string; details: { label: string; text: string }[]; volunteerPrompt: string };
 }
 
 export const programmesPath = '/programmes/';
 const mentorshipSlug = 'one-on-one-mentorship';
+const mentorshipTitle = 'One-on-One Mentorship';
+const aiTitle = 'Build Your AI Skills';
 const workshopAudience = 'This workshop is for college students in any field, especially those in their first or second year.';
 export const programmeHref = (slug: string) => `${programmesPath}${slug}/`;
 export const directoryPath = (pathname: string) =>
   pathname.replace(/\/index\.html$/, '/').replace(/\/?$/, '/');
 
-export const enquiryHref = (programme: string, action: EnquiryAction) =>
-  gmailComposeHref(`${programme}: ${action.label}`, emailBody(action.message, action.messagePrompt));
+export const enquiryDraft = (programme: string, action: EnquiryAction): EmailDraft => ({
+  subject: `${programme}: ${action.label}`,
+  body: emailBody(action.message, action.messagePrompt),
+});
 
 export const programmes: Programme[] = [
   {
     slug: mentorshipSlug,
     previousSlug: 'one-to-one-mentorship',
-    title: 'One-to-One Mentorship',
-    summary: 'Explore career goals and build a learning plan with a volunteer mentor.',
-    audience: 'Students with limited access to professional guidance.',
-    status: 'Planned',
-    introduction: 'Access to someone who listens can make a difference. We are preparing a long-term mentorship initiative for students with limited access to professional guidance, separate from our group talks and workshops.',
+    title: mentorshipTitle,
+    summary: 'Work with the same volunteer mentor over months as you explore career options, practise skills and decide where to go next.',
+    audience: 'Students who don’t have easy access to professional guidance.',
     image: '/images/programmes/mentorship.webp',
     imageAlt: 'Illustration of an Indian college student and a professional discussing a notebook together.',
     sections: [
       {
-        title: 'Guidance shaped around the student',
-        text: 'The intended focus is a supportive, individual relationship that helps students make informed choices and take manageable next steps.',
-        items: ['Set personal learning and career goals.', 'Explore career paths with a volunteer professional.', 'Develop practical learning plans and review progress through regular follow-ups.'],
+        title: 'Getting to know your mentor',
+        text: 'You don’t need a career plan to start. The first conversation is about getting to know each other: what you enjoy, where you feel stuck and what experience your mentor can share. A pairing can last a few months or a year. You and your mentor agree on a timeframe and how often to meet.',
+        enquiryLink: 'Interested in a mentor? Start here',
       },
       {
-        title: 'A proposed mentorship journey',
-        text: 'The process is being developed. Expressing interest is an enquiry, not an enrolment or a confirmed mentor match.',
-        ordered: true,
-        items: ['Express interest as a student or volunteer mentor.', 'Have an introductory conversation about goals, interests and availability.', 'Explore a suitable mentor match, subject to readiness and availability.', 'Agree on a learning plan and ongoing check-ins together.'],
+        title: 'A goal to work towards',
+        text: 'Think about a decision you’d like to feel ready for in a few months. Your mentor helps you break it into steps that fit around your studies. Choose where to start and something you can bring back to discuss.',
+        example: 'A commerce student wants to know whether to pursue an accounting internship next term. As a first step, they agree to make an expense sheet with sample figures and notice which parts of the work they enjoy.',
       },
       {
-        title: 'Building a safe foundation',
-        text: 'Before launch, we need to establish screening, mentor orientation, consent and safe communication processes. These are preparation priorities, not services already in place.',
-        items: ['Clear expectations and boundaries for students and mentors.', 'Consent and appropriate safeguarding arrangements.', 'A safe way to communicate and raise concerns.'],
+        title: 'Between conversations',
+        text: 'Try a step on your own, then bring back a question, a piece of work or something that didn’t go as expected. The commerce student might discover they enjoy finding out why two totals don’t match. At their next meeting, the mentor could show how an accountant investigates a discrepancy and suggest another one to try.',
       },
       {
-        title: 'Who can express interest?',
-        text: 'Students seeking individual guidance and professionals willing to volunteer can contact us. There is no fixed duration, guaranteed match or promise of immediate availability.',
+        title: 'Looking back as you go',
+        text: 'Every so often, look back across several meetings rather than just the last task. What can you do now that you couldn’t at the start? What do you want to explore next? By the time the student is choosing internships, they and their mentor can draw on months of examples to weigh up which roles fit. Changing direction is a useful outcome, too.',
       },
     ],
     actions: [
       {
         label: 'Express interest in mentorship',
-        message: 'I am a student and would like to express interest in the One-to-One Mentorship initiative.',
-        messagePrompt: 'SHARE YOUR STUDIES, THE GUIDANCE YOU NEED AND YOUR GENERAL AVAILABILITY',
+        message: `I am a student and would like to express interest in ${mentorshipTitle}.`,
+        messagePrompt: 'SHARE WHAT YOU ARE STUDYING, WHAT YOU WOULD LIKE TO TALK ABOUT AND YOUR GENERAL AVAILABILITY. PLEASE DO NOT INCLUDE SENSITIVE DOCUMENTS',
       },
       {
         label: 'Volunteer as a mentor',
-        message: 'I would like to volunteer as a mentor for the One-to-One Mentorship initiative.',
-        messagePrompt: 'SHARE YOUR BACKGROUND AND HOW YOU CAN HELP',
+        message: `I would like to volunteer as a mentor for ${mentorshipTitle}.`,
+        messagePrompt: 'SHARE YOUR PROFESSIONAL EXPERIENCE, HOW YOU CAN HELP AND YOUR GENERAL AVAILABILITY. PLEASE DO NOT INCLUDE SENSITIVE DOCUMENTS',
       },
     ],
-    enquiry: { kind: 'general', notes: ['Tell us whether you are a student or prospective mentor, your interests and your general availability. Please do not email sensitive personal records.'] },
+    enquiry: {
+      kind: 'invitation',
+      title: 'Connecting with a mentor',
+      details: [
+        { label: 'Introduce yourself', text: 'Tell us what you’re studying, what you’d like to talk about and when you’re generally available. Please don’t send ID documents or marksheets.' },
+        { label: 'Finding a mentor', text: 'A match depends on your interests, a volunteer’s experience and the time you can both commit. An enquiry doesn’t guarantee a match.' },
+        { label: 'Before you connect', text: 'Ask Utthan about mentor screening, consent, how to stay in touch and whom to contact if you have a concern.' },
+      ],
+      volunteerPrompt: 'Working professional? Help a student build skills and make career decisions over time.',
+    },
   },
   {
     slug: 'career-guidance-workshop',
@@ -98,15 +105,13 @@ export const programmes: Programme[] = [
     summary: 'Explore what software developers and testers do, try a short classroom activity, and choose a first project.',
     directorySummary: 'A free, 60-minute group workshop led by a working professional. Students compare two entry-level roles through one familiar example: a college event sign-up form.',
     audience: workshopAudience,
-    status: 'Planned pilot',
-    showStatusInHeader: false,
     image: '/images/programmes/career-guidance.webp',
     imageAlt: 'Illustration of a professional answering questions from a group of Indian college students.',
     featuredProgramme: {
       slug: mentorshipSlug,
-      heading: 'Looking for one-to-one guidance?',
-      text: 'If you have limited access to career guidance and would like help choosing your next steps, you can express interest in Utthan’s One-to-One Mentorship programme.',
-      linkLabel: 'Explore One-to-One Mentorship',
+      heading: 'Looking for one-on-one guidance?',
+      text: `If you have limited access to career guidance and would like help choosing your next steps, you can express interest in Utthan’s ${mentorshipTitle} programme.`,
+      linkLabel: `Explore ${mentorshipTitle}`,
     },
     sections: [
       {
@@ -147,8 +152,9 @@ export const programmes: Programme[] = [
       },
     ],
     enquiry: {
-      kind: 'hosting',
+      kind: 'invitation',
       title: 'How your college can host a workshop',
+      volunteerPrompt: 'Working professional? Share your experience with students.',
       details: [
         { label: 'What Utthan arranges', text: 'We coordinate the speaker and provide the workshop materials.' },
         { label: 'What your college arranges', text: 'Choose a student or faculty member to coordinate the workshop, get permission from the college administration and arrange a room for the group. A projector is helpful but optional. The speaker can join in person or online.' },
@@ -157,81 +163,106 @@ export const programmes: Programme[] = [
     },
   },
   {
-    slug: 'ai-upskilling-and-practical-applications',
-    previousSlug: 'ai-upskilling',
-    title: 'AI Upskilling & Practical Applications',
-    summary: 'Try AI tools on subject-specific tasks and learn how to check the results.',
-    audience: 'Learner groups across disciplines, from computing and commerce to science and education.',
-    status: 'Planned',
-    introduction: 'AI learning is not only for computer science. We are preparing workshops, seminars and webinars that help learners explore AI tools in their own academic and professional contexts, through demonstrations and guided exercises.',
+    slug: 'ai-upskilling',
+    previousSlug: 'ai-upskilling-and-practical-applications',
+    title: aiTitle,
+    summary: 'An interactive group session guided by an AI expert. Learners share questions from their studies or work, try ideas together and compare what they find.',
+    audience: 'College classes, student clubs and other groups learning together in any subject. Beginners are welcome.',
     image: '/images/programmes/ai-upskilling.webp',
     imageAlt: 'Illustration of Indian learners and an educator using laptops with computing, spreadsheet and science diagrams.',
     sections: [
       {
-        title: 'Applications across subjects',
-        text: 'Examples would be adapted to the group, its learning needs and the tools available.',
-        items: ['Computing: coding assistance, debugging and understanding generated code.', 'Commerce: spreadsheet analysis and business communication.', 'Sciences: learning support and exploring research literature, with source verification.', 'Education: lesson planning and creating learning materials.'],
+        title: 'What would your group like to try?',
+        text: 'Build Your AI Skills is a group learning session. Bring a task from your studies or everyday work and hear what others are trying to do. Someone might need help sorting a spreadsheet; a classmate might already have an approach worth testing. Together you choose which questions to explore. No coding experience is needed.',
+        enquiryLink: 'Bring a session to your group',
       },
       {
-        title: 'Learn by trying, then checking',
-        text: 'A facilitator would demonstrate a practical task, guide learners through an exercise and discuss the result. The aim is to build judgement, not simply to accept a tool\'s answer.',
-        items: ['Frame a clear question or task.', 'Try an application relevant to the subject.', 'Check accuracy, sources and limitations before using the result.'],
+        title: 'Try it together and compare answers',
+        text: 'The AI expert can suggest a tool or a starting question. Learners try different approaches, show each other the results and ask follow-up questions. The expert helps the group check where an answer went wrong or when a simpler method would work just as well.',
+        example: 'A class counted 18, 24 and 30 bicycles at the gate on three mornings. One learner asks AI what the counts mean; another asks it to describe only what was counted. They compare the replies. The expert asks, “Which words can we back up?” The class can say the counts rose, but not why people chose to cycle.',
       },
       {
-        title: 'Responsible use comes first',
-        text: 'AI can produce confident but incorrect answers. Learners should verify outputs and sources, protect privacy and follow their institution\'s academic integrity rules.',
-        items: ['Do not put sensitive, personal or confidential information into public AI tools.', 'Review generated code, calculations and factual claims independently.', 'Use AI to support understanding, not to misrepresent someone else\'s work as your own.'],
+        title: 'Where could you use AI?',
+        text: 'These are examples, not a fixed syllabus. Bring a task from your own field.',
+        items: [
+          'Commerce: ask for a formula to total a sample invoice. Work it out by hand and see if the results agree.',
+          'History: ask whose point of view a public speech represents. Find a line in the speech that supports or challenges the tool’s reading.',
+          'Science: turn a public research abstract into revision notes. Compare each claim with the abstract and put back any uncertainty the tool left out.',
+          'Education: turn a short reading into three quiz questions. Try answering each one using only the reading.',
+          'Computing: ask for an explanation of a short function. Predict what it will do with a sample input, then run the function to check.',
+        ],
       },
       {
-        title: 'What is being prepared',
-        text: 'Session formats and availability are still being developed. We do not promise paid tool access, certifications or employment. Colleges and volunteer facilitators can enquire about a suitable learning session.',
+        title: 'Before you use or submit it',
+        text: 'Practise with public material or made-up examples, not names, marksheets or private records. Open any source the tool cites and check that it supports the claim. If you can’t verify something, leave it out. For assessed work, follow your institution’s rules on whether and how to acknowledge AI assistance.',
       },
     ],
     actions: [
       {
-        label: 'Request an AI learning session',
-        message: 'I would like to explore an AI Upskilling & Practical Applications session for our learner group.',
-        messagePrompt: 'SHARE THE SUBJECT AREA, LEARNER GROUP, PREFERRED FORMAT AND AVAILABLE DEVICES OR INTERNET ACCESS',
+        label: 'Request a group AI session',
+        message: `I would like to enquire about a ${aiTitle} session for our group.`,
+        messagePrompt: 'DESCRIBE YOUR GROUP AND A QUESTION OR TASK YOUR LEARNERS WOULD LIKE TO EXPLORE TOGETHER. SAY WHETHER YOU PREFER TO MEET IN PERSON OR ONLINE AND WHAT DEVICES, INTERNET OR AI TOOLS YOUR GROUP CAN ALREADY USE. PLEASE DO NOT SEND STUDENT RECORDS',
       },
       {
         label: 'Volunteer as a facilitator',
-        message: 'I would like to volunteer as a facilitator for AI Upskilling & Practical Applications sessions.',
-        messagePrompt: 'SHARE YOUR EXPERIENCE AND AI TOPICS YOU CAN TEACH',
+        message: `I would like to volunteer as a facilitator for ${aiTitle}.`,
+        messagePrompt: 'SHARE YOUR SUBJECT OR TEACHING EXPERIENCE AND ONE AI EXERCISE YOU COULD GUIDE LEARNERS THROUGH',
       },
     ],
-    enquiry: { kind: 'general', notes: ['Share the subject area, learner group, preferred format and available devices or internet access. Facilitators can tell us about their practical teaching experience.'] },
+    enquiry: {
+      kind: 'invitation',
+      title: 'A session for your group',
+      details: [
+        { label: 'Bring your questions', text: 'Tell us who’s taking part, whether they’ve used AI before and a question the group would like to explore together. Please use examples rather than sharing student records.' },
+        { label: 'Discuss the setup', text: 'Would you prefer to meet in person or online? Let us know what devices, internet access and AI tools, if any, your group already has. Utthan can discuss options with you before a session is confirmed.' },
+      ],
+      volunteerPrompt: 'Have an example from your subject that others could learn from?',
+    },
   },
   {
     slug: 'tuition-center',
     previousSlug: 'tuition-centre',
-    title: 'Tuition Centre',
-    summary: 'Revisit academic concepts and build study habits through guided practice.',
-    audience: 'Students and families seeking academic support. Class levels are not yet confirmed.',
-    status: 'In development',
-    introduction: 'We are developing a centre for academic learning support. The intended focus is a welcoming environment where students can ask questions, revisit concepts and practise what they learn.',
+    title: 'Community Education Centre',
+    summary: 'In-person evening classes close to home for schoolchildren whose families cannot afford private tuition.',
+    audience: 'Schoolchildren in communities with limited access to affordable after-school teaching.',
     image: '/images/programmes/tuition-centre.webp',
     imageAlt: 'Conceptual illustration of an Indian educator helping a small group of school learners with books.',
     sections: [
       {
-        title: 'The intended learning support',
-        text: 'We aim to create space for guided practice, help with understanding academic concepts and supportive learning habits. The final offering will be shared once arrangements are confirmed.',
+        title: 'A place to learn after school',
+        text: 'When a child gets stuck in class, paying for a private tutor isn’t an option for every family. The aim of our community centres is to bring evening classes into those neighbourhoods, so children can sit down with a teacher, ask questions and practise close to home.',
+        enquiryLink: 'Looking for classes in your area?',
       },
       {
-        title: 'Details still to be confirmed',
-        text: 'The centre is not yet open for admissions. The location, opening date, class levels, eligibility, fees, timetable and capacity have not been confirmed.',
+        title: 'An evening at the centre',
+        text: 'A child can bring a schoolbook or a question they didn’t get to ask that day. A teacher listens to what they already understand, explains the difficult part another way and gives them time to try for themselves.',
+        example: 'A child can read a story aloud but struggles to retell it. The teacher asks them to pick out what happened first, what changed and how the story ended. Together they retell it, then the child tries a new passage in their own words.',
       },
       {
-        title: 'Make an enquiry',
-        text: 'Students and families can ask about the planned centre. An enquiry does not reserve a place or confirm eligibility; we will discuss what information is available.',
+        title: 'Learning beyond tonight’s homework',
+        text: 'Evening classes give children time to return to a skill over several visits. That might mean reading a paragraph with less help, explaining how they solved a maths problem or knowing which question to ask when they get stuck.',
       },
     ],
     actions: [
       {
-        label: 'Enquire about the centre',
-        message: 'I would like to enquire about the Tuition Centre currently in development.',
-        messagePrompt: 'DESCRIBE THE LEARNING SUPPORT YOU ARE LOOKING FOR OR ASK A QUESTION ABOUT THE CENTRE',
+        label: 'Ask about evening classes',
+        message: 'I would like to ask about Community Education Centre classes in my area.',
+        messagePrompt: 'SHARE YOUR TOWN OR NEIGHBOURHOOD, THE CLASS LEVEL AND WHAT LEARNING SUPPORT WOULD HELP. PLEASE DO NOT SEND A CHILD’S NAME, HOME ADDRESS OR SCHOOL RECORDS',
+      },
+      {
+        label: 'Express interest in teaching',
+        message: 'I would like to ask about volunteering to teach evening classes at a Community Education Centre.',
+        messagePrompt: 'SHARE YOUR AREA, WHAT YOU COULD HELP CHILDREN LEARN AND YOUR EVENING AVAILABILITY',
       },
     ],
-    enquiry: { kind: 'general', notes: ['Let us know what learning support you are looking for. Please avoid sending sensitive student information or documents.'] },
+    enquiry: {
+      kind: 'invitation',
+      title: 'Evening classes in your area',
+      details: [
+        { label: 'Admissions', text: 'Admissions are not open. Families can ask Utthan about locations, class levels and timings. An enquiry does not reserve a place.' },
+        { label: 'What to share', text: 'Your town or neighbourhood, the child’s class level and what they would like help with are enough. Please don’t send a child’s name, home address or school records.' },
+      ],
+      volunteerPrompt: 'Could you give an evening to help children learn in your community?',
+    },
   },
 ];

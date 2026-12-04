@@ -41,16 +41,6 @@
   padding-block: 1.5rem 2rem;
 }
 
-.programme-meta {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 0.4rem 0.8rem;
-  margin-bottom: 0.85rem;
-  font-size: 0.95rem;
-  color: #475569;
-}
-
 .programme-hero h1,
 .directory-intro h1 {
   color: #0f2c6b;
@@ -104,13 +94,13 @@
   margin-top: 1.5rem;
 }
 
-.programme-hosting-prompt {
+.programme-enquiry-prompt {
   margin-top: 1rem;
   font-size: 1.125rem;
   font-weight: 700;
 }
 
-.programme-hosting-prompt a {
+.programme-enquiry-prompt a {
   color: #0f2c6b;
   background: #e7f2e9;
   text-underline-offset: 0.18em;
@@ -273,28 +263,28 @@
   overflow-wrap: anywhere;
 }
 
-.programme-hosting,
+.programme-invitation,
 .programme-featured,
-.programme-hosting .programme-actions {
+.programme-invitation .programme-actions {
   margin-top: 1rem;
 }
 
-.programme-hosting .programme-section-body > p + p {
+.programme-invitation .programme-section-body > p + p {
   margin-top: 0.75rem;
 }
 
-.programme-hosting .programme-actions {
+.programme-invitation .programme-actions {
   gap: 0.5rem;
 }
 
-.programme-speaker-invitation {
+.programme-volunteer-invitation {
   margin-block: 1.5rem;
   color: #475569;
   font-size: 1.125rem;
   line-height: 1.75;
 }
 
-.programme-speaker-invitation a {
+.programme-volunteer-invitation a {
   text-decoration-line: underline;
 }
 

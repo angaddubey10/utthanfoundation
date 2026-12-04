@@ -7,9 +7,8 @@ const Hero = () => {
       <div className="hero-content">
         <h1 className="hero-title">Opening Pathways to Learning, Guidance & Opportunity</h1>
         <p className="hero-subtitle">
-          We are preparing focused programmes in mentorship, career guidance and practical
-          AI learning, alongside a tuition centre in development. Discover the plans and
-          how you can get involved.
+          Explore mentorship, career guidance, practical AI learning and academic support.
+          Find a programme that fits your interests or learn how to volunteer.
         </p>
         <div className="hero-buttons">
           <a href={programmesPath} className="btn btn-primary">Explore Our Programmes</a>

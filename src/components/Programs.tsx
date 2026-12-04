@@ -7,7 +7,7 @@ const Programs = () => (
       <p className="programme-eyebrow">Guidance. Skills. Possibility.</p>
       <h2 id="programs-title" className="section-title">Our Programmes</h2>
       <p className="section-subtitle">
-        Explore the initiatives we are preparing for students seeking guidance, skills and learning support.
+        Find guidance on career choices, explore new skills or get in touch about academic support.
       </p>
       <ul className="programs-grid programme-preview">
         {programmes.map((programme) => (
