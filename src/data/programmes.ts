@@ -13,7 +13,6 @@ export interface Programme {
   summary: string;
   directorySummary?: string;
   audience: string;
-  introduction?: string;
   image: string;
   imageAlt: string;
   featuredProgramme?: { slug: string; heading: string; text: string; linkLabel: string };
@@ -27,9 +26,7 @@ export interface Programme {
     example?: string;
   }[];
   actions: EnquiryAction[];
-  enquiry:
-    | { kind: 'general'; notes: string[] }
-    | { kind: 'invitation'; title: string; details: { label: string; text: string }[]; volunteerPrompt: string };
+  enquiry: { title: string; details: { label: string; text: string }[]; volunteerPrompt: string };
 }
 
 export const programmesPath = '/programmes/';
@@ -88,7 +85,6 @@ export const programmes: Programme[] = [
       },
     ],
     enquiry: {
-      kind: 'invitation',
       title: 'Connecting with a mentor',
       details: [
         { label: 'Introduce yourself', text: 'Tell us what you’re studying, what you’d like to talk about and when you’re generally available. Please don’t send ID documents or marksheets.' },
@@ -152,7 +148,6 @@ export const programmes: Programme[] = [
       },
     ],
     enquiry: {
-      kind: 'invitation',
       title: 'How your college can host a workshop',
       volunteerPrompt: 'Working professional? Share your experience with students.',
       details: [
@@ -210,7 +205,6 @@ export const programmes: Programme[] = [
       },
     ],
     enquiry: {
-      kind: 'invitation',
       title: 'A session for your group',
       details: [
         { label: 'Bring your questions', text: 'Tell us who’s taking part, whether they’ve used AI before and a question the group would like to explore together. Please use examples rather than sharing student records.' },
@@ -223,7 +217,7 @@ export const programmes: Programme[] = [
     slug: 'tuition-center',
     previousSlug: 'tuition-centre',
     title: 'Community Education Centre',
-    summary: 'In-person evening classes close to home for schoolchildren whose families cannot afford private tuition.',
+    summary: 'In-person evening classes close to home for schoolchildren whose families cannot afford private tuition. Admissions are not open.',
     audience: 'Schoolchildren in communities with limited access to affordable after-school teaching.',
     image: '/images/programmes/tuition-centre.webp',
     imageAlt: 'Conceptual illustration of an Indian educator helping a small group of school learners with books.',
@@ -256,7 +250,6 @@ export const programmes: Programme[] = [
       },
     ],
     enquiry: {
-      kind: 'invitation',
       title: 'Evening classes in your area',
       details: [
         { label: 'Admissions', text: 'Admissions are not open. Families can ask Utthan about locations, class levels and timings. An enquiry does not reserve a place.' },

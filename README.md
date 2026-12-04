@@ -60,11 +60,11 @@ The built files will be in the `dist` directory.
 
 The homepage previews all four initiatives. `/programmes/` is the directory for comparing
 who each programme is for and what it covers. Directory cards lead with the programme title.
-Detail pages show the full-width title, programme illustration and introduction in that
-order on all screens. Subsequent section headings sit beside the text on desktop and above it on mobile.
+Detail pages open with the full-width title and programme illustration.
+Section headings sit beside the text on desktop and above it on mobile.
 The breadcrumb links back to the directory. These views and the footer share `src/data/programmes.ts`.
-The Career Guidance Workshop hosting section keeps the college request button next to
-the hosting instructions, with a speaker volunteer link below the card. General email and
+Each programme keeps its primary enquiry button next to the instructions for that enquiry,
+with a separate volunteer link below the card. General email and
 phone enquiries remain available through the site's contact area.
 
 - `/programmes/one-on-one-mentorship/`

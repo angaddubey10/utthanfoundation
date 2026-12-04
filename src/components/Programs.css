@@ -37,8 +37,7 @@
 }
 
 .program-card,
-.programme-section,
-.programme-enquiry {
+.programme-section {
   background: white;
   border: 1px solid #dce3eb;
   border-top: 3px solid #2fa84f;

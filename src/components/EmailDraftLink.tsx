@@ -21,7 +21,7 @@ export default function EmailDraftLink({ draft, className, children }: {
         {children}<span className="sr-only"> (opens your email app)</span>
       </a>
       <small className="email-app-options">
-        Opens your email app.{' '}
+        <span aria-hidden="true">Opens your email app. </span>
         <a href={gmail} target="_blank" rel="noopener noreferrer">
           Use Gmail in browser<span className="sr-only"> for {draft.subject} (opens in a new tab)</span>
         </a>

@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import { FaCircleInfo } from 'react-icons/fa6';
 import { enquiryDraft, programmeHref, programmes } from '../data/programmes';
 import type { Programme } from '../data/programmes';
-import { contactEmail, generalContactDraft } from '../data/contact';
 import EmailDraftLink from './EmailDraftLink';
 import ProgrammeBreadcrumb from './ProgrammeBreadcrumb';
 import './ProgrammePage.css';
@@ -48,69 +47,34 @@ function EnquiryHint() {
   );
 }
 
-function PrimaryEnquiryAction({ programme, withHint }: { programme: Programme; withHint: boolean }) {
-  const action = programme.actions[0];
-  const link = (
-    <EmailDraftLink className="programme-button" draft={enquiryDraft(programme.title, action)}>
-      {action.label}
-    </EmailDraftLink>
-  );
-  return withHint ? <div className="programme-primary-action">{link}<EnquiryHint /></div> : link;
-}
-
 function ProgrammeEnquiry({ programme }: { programme: Programme }) {
   const { enquiry } = programme;
-  const secondaryLinks = programme.actions.slice(1).map((action) => (
-    <EmailDraftLink key={action.label} className="programme-link" draft={enquiryDraft(programme.title, action)}>
-      {action.label}{enquiry.kind === 'invitation' && <span aria-hidden="true">&nbsp;&rarr;</span>}
-    </EmailDraftLink>
-  ));
-  const actions = (
-    <div className="programme-actions">
-      <PrimaryEnquiryAction programme={programme} withHint={!programme.introduction} />
-      {enquiry.kind === 'general' && (
-        <>
-          {secondaryLinks}
-          <EmailDraftLink className="programme-link" draft={generalContactDraft}>{contactEmail}</EmailDraftLink>
-          <a className="programme-link" href="tel:+919452784478">Call +91-9452-784478</a>
-        </>
-      )}
-    </div>
-  );
-
-  if (enquiry.kind === 'invitation') {
-    return (
-      <>
-        <section className="programme-section programme-invitation" aria-labelledby="enquiry-title">
-          <h2 id="enquiry-title" tabIndex={-1}>{enquiry.title}</h2>
-          <div className="programme-section-body">
-            {enquiry.details.map(({ label, text }) => <p key={label}><strong>{label}:</strong> {text}</p>)}
-            {actions}
-          </div>
-        </section>
-        {secondaryLinks.length > 0 && (
-          <p className="programme-volunteer-invitation">
-            {enquiry.volunteerPrompt} {secondaryLinks}
-          </p>
-        )}
-      </>
-    );
-  }
-
+  const [primary, ...secondary] = programme.actions;
   return (
-    <section className="programme-enquiry" aria-labelledby="enquiry-title">
-      <div>
-        <p className="programme-eyebrow">Start a conversation</p>
-        <h2 id="enquiry-title" tabIndex={-1}>Help shape the next step</h2>
-        {enquiry.notes.map((note) => <p key={note}>{note}</p>)}
-        <p className="programme-enquiry-note">
-          These links open an editable email draft. Replace the bracketed details before sending
-          and avoid sensitive personal records.
-          Enquiries are not confirmed bookings or enrolments.
+    <>
+      <section className="programme-section programme-invitation" aria-labelledby="enquiry-title">
+        <h2 id="enquiry-title" tabIndex={-1}>{enquiry.title}</h2>
+        <div className="programme-section-body">
+          {enquiry.details.map(({ label, text }) => <p key={label}><strong>{label}:</strong> {text}</p>)}
+          <div className="programme-primary-action">
+            <EmailDraftLink className="programme-button" draft={enquiryDraft(programme.title, primary)}>
+              {primary.label}
+            </EmailDraftLink>
+            <EnquiryHint />
+          </div>
+        </div>
+      </section>
+      {secondary.length > 0 && (
+        <p className="programme-volunteer-invitation">
+          {enquiry.volunteerPrompt}{' '}
+          {secondary.map((action) => (
+            <EmailDraftLink key={action.label} className="programme-link" draft={enquiryDraft(programme.title, action)}>
+              {action.label}<span aria-hidden="true">&nbsp;&rarr;</span>
+            </EmailDraftLink>
+          ))}
         </p>
-      </div>
-      {actions}
-    </section>
+      )}
+    </>
   );
 }
 
@@ -122,12 +86,6 @@ const ProgrammePage = ({ programme }: { programme: Programme }) => (
         <h1>{programme.title}</h1>
         <img src={programme.image} alt={programme.imageAlt} width="1200" height="675" />
       </header>
-      {programme.introduction && (
-        <div className="programme-overview">
-          <p className="programme-introduction">{programme.introduction}</p>
-          <PrimaryEnquiryAction programme={programme} withHint />
-        </div>
-      )}
       <div className="programme-sections">
         {programme.sections.map((section) => (
           <section key={section.title} className="programme-section">
