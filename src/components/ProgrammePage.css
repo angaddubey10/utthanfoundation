@@ -274,6 +274,7 @@
 }
 
 .programme-hosting,
+.programme-featured,
 .programme-hosting .programme-actions {
   margin-top: 1rem;
 }
@@ -287,9 +288,19 @@
 }
 
 .programme-speaker-invitation {
-  margin-top: 1rem;
+  margin-block: 1.5rem;
   color: #475569;
+  font-size: 1.125rem;
   line-height: 1.75;
+}
+
+.programme-speaker-invitation a {
+  text-decoration-line: underline;
+}
+
+.programme-featured .programme-link {
+  display: inline-block;
+  margin-top: 0.75rem;
 }
 
 .programme-button {

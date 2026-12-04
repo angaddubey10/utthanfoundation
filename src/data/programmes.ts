@@ -14,10 +14,11 @@ export interface Programme {
   directorySummary?: string;
   audience: string;
   status: 'Planned' | 'Planned pilot' | 'In development';
-  format?: string;
+  showStatusInHeader?: boolean;
   introduction?: string;
   image: string;
   imageAlt: string;
+  featuredProgramme?: { slug: string; heading: string; text: string; linkLabel: string };
   sections: {
     title: string;
     text?: string;
@@ -34,6 +35,7 @@ export interface Programme {
 }
 
 export const programmesPath = '/programmes/';
+const mentorshipSlug = 'one-on-one-mentorship';
 export const programmeHref = (slug: string) => `${programmesPath}${slug}/`;
 export const directoryPath = (pathname: string) =>
   pathname.replace(/\/index\.html$/, '/').replace(/\/?$/, '/');
@@ -43,7 +45,8 @@ export const enquiryHref = (programme: string, action: EnquiryAction) =>
 
 export const programmes: Programme[] = [
   {
-    slug: 'one-to-one-mentorship',
+    slug: mentorshipSlug,
+    previousSlug: 'one-to-one-mentorship',
     title: 'One-to-One Mentorship',
     summary: 'Explore career goals and build a learning plan with a volunteer mentor.',
     audience: 'Students with limited access to professional guidance.',
@@ -95,9 +98,15 @@ export const programmes: Programme[] = [
     directorySummary: 'A free, 60-minute group workshop led by a working professional. Students compare two entry-level roles through one familiar example: a college event sign-up form.',
     audience: 'First-year BTech, BCA and BSc Computer Science students, with an initial focus on government and under-resourced colleges in Uttar Pradesh, including Noida.',
     status: 'Planned pilot',
-    format: 'Free · 60 minutes · About 30–40 students',
+    showStatusInHeader: false,
     image: '/images/programmes/career-guidance.webp',
     imageAlt: 'Illustration of a professional answering questions from a group of Indian college students.',
+    featuredProgramme: {
+      slug: mentorshipSlug,
+      heading: 'Looking for one-to-one guidance?',
+      text: 'If you have limited access to career guidance and would like help choosing your next steps, you can express interest in Utthan’s One-to-One Mentorship programme.',
+      linkLabel: 'Explore One-to-One Mentorship',
+    },
     sections: [
       {
         title: 'What the workshop is',
@@ -147,7 +156,8 @@ export const programmes: Programme[] = [
     },
   },
   {
-    slug: 'ai-upskilling',
+    slug: 'ai-upskilling-and-practical-applications',
+    previousSlug: 'ai-upskilling',
     title: 'AI Upskilling & Practical Applications',
     summary: 'Try AI tools on subject-specific tasks and learn how to check the results.',
     audience: 'Learner groups across disciplines, from computing and commerce to science and education.',
@@ -191,7 +201,8 @@ export const programmes: Programme[] = [
     enquiry: { kind: 'general', notes: ['Share the subject area, learner group, preferred format and available devices or internet access. Facilitators can tell us about their practical teaching experience.'] },
   },
   {
-    slug: 'tuition-centre',
+    slug: 'tuition-center',
+    previousSlug: 'tuition-centre',
     title: 'Tuition Centre',
     summary: 'Revisit academic concepts and build study habits through guided practice.',
     audience: 'Students and families seeking academic support. Class levels are not yet confirmed.',

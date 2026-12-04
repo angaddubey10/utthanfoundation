@@ -67,15 +67,16 @@ The Career Guidance Workshop hosting section keeps the college request button ne
 the hosting instructions, with a speaker volunteer link below the card. General email and
 phone enquiries remain available through the site's contact area.
 
-- `/programmes/one-to-one-mentorship/`
+- `/programmes/one-on-one-mentorship/`
 - `/programmes/career-guidance-workshop/`
-- `/programmes/ai-upskilling/`
-- `/programmes/tuition-centre/`
+- `/programmes/ai-upskilling-and-practical-applications/`
+- `/programmes/tuition-center/`
 
 The Vite build emits a directory index with its own title, description and sharing
 metadata for each route, so direct links and refreshes work on GitHub Pages without
-rewrites. The former `/programmes/career-guidance/` address and previous
-`/#/programmes/<slug>` links redirect to the corresponding current URL. Existing
+rewrites. The former `one-to-one-mentorship`, `career-guidance`, `ai-upskilling`
+and `tuition-centre` paths under `/programmes/`, as well as previous
+`/#/programmes/<slug>` links, redirect to the corresponding current URL. Existing
 homepage anchors (`/#home`, `/#about`, `/#programs`, `/#contact`) remain available.
 
 Email links open Gmail in a new tab with the Foundation recipient,

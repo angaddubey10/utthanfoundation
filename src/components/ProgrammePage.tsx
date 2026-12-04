@@ -63,7 +63,8 @@ function ProgrammeEnquiry({ programme }: { programme: Programme }) {
   const secondaryLinks = programme.actions.slice(1).map((action) => (
     <a key={action.label} className="programme-link" href={enquiryHref(programme.title, action)}
       target="_blank" rel="noopener noreferrer">
-      {action.label}<span className="sr-only"> (opens Gmail in a new tab)</span>
+      {action.label}{enquiry.kind === 'hosting' && <span aria-hidden="true">&nbsp;&rarr;</span>}
+      <span className="sr-only"> (opens Gmail in a new tab)</span>
     </a>
   ));
   const actions = (
@@ -93,7 +94,7 @@ function ProgrammeEnquiry({ programme }: { programme: Programme }) {
         </section>
         {secondaryLinks.length > 0 && (
           <p className="programme-speaker-invitation">
-            Are you a working professional looking to share your experience with students? {secondaryLinks}.
+            Working professional? Share your experience with students. {secondaryLinks}
           </p>
         )}
       </>
@@ -122,10 +123,11 @@ const ProgrammePage = ({ programme }: { programme: Programme }) => (
     <div className="programme-container programme-detail">
       <ProgrammeBreadcrumb title={programme.title} />
       <header className="programme-hero">
-        <p className="programme-meta">
-          <span className="programme-status"><span className="sr-only">Status: </span>{programme.status}</span>
-          {programme.format && <span>{programme.format}</span>}
-        </p>
+        {programme.showStatusInHeader !== false && (
+          <p className="programme-meta">
+            <span className="programme-status"><span className="sr-only">Status: </span>{programme.status}</span>
+          </p>
+        )}
         <h1>{programme.title}</h1>
         <img src={programme.image} alt={programme.imageAlt} width="1200" height="675" />
       </header>
@@ -175,10 +177,21 @@ const ProgrammePage = ({ programme }: { programme: Programme }) => (
         ))}
       </div>
       <ProgrammeEnquiry programme={programme} />
+      {programme.featuredProgramme && (
+        <section className="programme-section programme-featured" aria-labelledby="featured-programme-title">
+          <h2 id="featured-programme-title">{programme.featuredProgramme.heading}</h2>
+          <div className="programme-section-body">
+            <p>{programme.featuredProgramme.text}</p>
+            <a className="programme-link" href={programmeHref(programme.featuredProgramme.slug)}>
+              {programme.featuredProgramme.linkLabel} <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </section>
+      )}
       <nav className="programme-related" aria-label="Other programmes">
         <h2>Explore our other programmes</h2>
         <div>
-          {programmes.filter((other) => other.slug !== programme.slug).map((other) => (
+          {programmes.filter((other) => other.slug !== programme.slug && other.slug !== programme.featuredProgramme?.slug).map((other) => (
             <a className="programme-link" key={other.slug} href={programmeHref(other.slug)}>{other.title} &rarr;</a>
           ))}
         </div>
