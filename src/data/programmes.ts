@@ -80,7 +80,7 @@ export const programmes: Programme[] = [
       {
         label: 'Express interest in mentorship',
         message: 'I am a student and would like to express interest in the One-to-One Mentorship initiative.',
-        messagePrompt: 'SHARE YOUR STUDIES AND THE GUIDANCE YOU NEED',
+        messagePrompt: 'SHARE YOUR STUDIES, THE GUIDANCE YOU NEED AND YOUR GENERAL AVAILABILITY',
       },
       {
         label: 'Volunteer as a mentor',
@@ -190,7 +190,7 @@ export const programmes: Programme[] = [
       {
         label: 'Request an AI learning session',
         message: 'I would like to explore an AI Upskilling & Practical Applications session for our learner group.',
-        messagePrompt: 'SHARE YOUR LEARNER GROUP AND LEARNING GOALS',
+        messagePrompt: 'SHARE THE SUBJECT AREA, LEARNER GROUP, PREFERRED FORMAT AND AVAILABLE DEVICES OR INTERNET ACCESS',
       },
       {
         label: 'Volunteer as a facilitator',
@@ -217,7 +217,7 @@ export const programmes: Programme[] = [
       },
       {
         title: 'Details still to be confirmed',
-        text: 'The location, opening date, class levels, eligibility, fees, timetable and capacity have not been confirmed. The centre is not being presented as open for admissions.',
+        text: 'The centre is not yet open for admissions. The location, opening date, class levels, eligibility, fees, timetable and capacity have not been confirmed.',
       },
       {
         title: 'Make an enquiry',
@@ -228,7 +228,7 @@ export const programmes: Programme[] = [
       {
         label: 'Enquire about the centre',
         message: 'I would like to enquire about the Tuition Centre currently in development.',
-        messagePrompt: 'DESCRIBE THE LEARNING SUPPORT YOU NEED OR YOUR QUESTIONS',
+        messagePrompt: 'DESCRIBE THE LEARNING SUPPORT YOU ARE LOOKING FOR OR ASK A QUESTION ABOUT THE CENTRE',
       },
     ],
     enquiry: { kind: 'general', notes: ['Let us know what learning support you are looking for. Please avoid sending sensitive student information or documents.'] },
