@@ -218,9 +218,14 @@
 }
 
 .programme-invitation,
-.programme-featured,
-.programme-primary-action {
+.programme-featured {
   margin-top: 1rem;
+}
+
+.programme-action-label {
+  margin: 1rem 0 0.4rem;
+  color: #0f2c6b;
+  font-size: 1.0625rem;
 }
 
 .programme-invitation .programme-section-body > p + p {
@@ -232,10 +237,6 @@
   color: #475569;
   font-size: 1.125rem;
   line-height: 1.75;
-}
-
-.programme-volunteer-invitation a {
-  text-decoration-line: underline;
 }
 
 .programme-featured .programme-link {

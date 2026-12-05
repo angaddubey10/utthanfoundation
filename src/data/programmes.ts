@@ -1,15 +1,10 @@
-import { emailBody, type EmailDraft } from './contact';
-
-interface EnquiryAction {
-  label: string;
-  message: string;
-  messagePrompt: string;
-}
+import type { EnquiryAction } from './contact';
 
 export interface Programme {
   slug: string;
   previousSlug?: string;
   title: string;
+  previewText: string;
   summary: string;
   directorySummary?: string;
   audience: string;
@@ -38,16 +33,12 @@ export const programmeHref = (slug: string) => `${programmesPath}${slug}/`;
 export const directoryPath = (pathname: string) =>
   pathname.replace(/\/index\.html$/, '/').replace(/\/?$/, '/');
 
-export const enquiryDraft = (programme: string, action: EnquiryAction): EmailDraft => ({
-  subject: `${programme}: ${action.label}`,
-  body: emailBody(action.message, action.messagePrompt),
-});
-
 export const programmes: Programme[] = [
   {
     slug: mentorshipSlug,
     previousSlug: 'one-to-one-mentorship',
     title: mentorshipTitle,
+    previewText: 'Explore career choices with one mentor over several months.',
     summary: 'Work with the same volunteer mentor over months as you explore career options, practise skills and decide where to go next.',
     audience: 'Students who don’t have easy access to professional guidance.',
     image: '/images/programmes/mentorship.webp',
@@ -98,6 +89,7 @@ export const programmes: Programme[] = [
     slug: 'career-guidance-workshop',
     previousSlug: 'career-guidance',
     title: 'Career Guidance Workshop',
+    previewText: 'Compare career paths in a free college workshop.',
     summary: 'Explore what software developers and testers do, try a short classroom activity, and choose a first project.',
     directorySummary: 'A free, 60-minute group workshop led by a working professional. Students compare two entry-level roles through one familiar example: a college event sign-up form.',
     audience: workshopAudience,
@@ -161,6 +153,7 @@ export const programmes: Programme[] = [
     slug: 'ai-upskilling',
     previousSlug: 'ai-upskilling-and-practical-applications',
     title: aiTitle,
+    previewText: 'Try AI tools together with guidance from an expert.',
     summary: 'An interactive group session guided by an AI expert. Learners share questions from their studies or work, try ideas together and compare what they find.',
     audience: 'College classes, student clubs and other groups learning together in any subject. Beginners are welcome.',
     image: '/images/programmes/ai-upskilling.webp',
@@ -217,6 +210,7 @@ export const programmes: Programme[] = [
     slug: 'tuition-center',
     previousSlug: 'tuition-centre',
     title: 'Community Education Centre',
+    previewText: 'Evening classes for children. Admissions are not open.',
     summary: 'In-person evening classes close to home for schoolchildren whose families cannot afford private tuition. Admissions are not open.',
     audience: 'Schoolchildren in communities with limited access to affordable after-school teaching.',
     image: '/images/programmes/tuition-centre.webp',

@@ -1,0 +1,51 @@
+.enquiry-links {
+  display: inline-flex;
+  flex-direction: column;
+  max-width: 100%;
+  gap: 0.35rem;
+}
+
+.enquiry-channels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.enquiry-channels a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid;
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.enquiry-channels .gmail-channel {
+  color: #84251e;
+  background: #fce8e6;
+  border-color: #bd4035;
+}
+
+.enquiry-channels .gmail-channel:hover {
+  background: #fad2cf;
+}
+
+.enquiry-channels .whatsapp-channel {
+  color: #087b38;
+  background: #fbf5eb;
+  border-color: #79a98a;
+  font-weight: 700;
+}
+
+.enquiry-channels .whatsapp-channel:is(:hover, :focus-visible) {
+  background: #edf8ed;
+  border-color: currentColor;
+}
+
+.enquiry-links small a {
+  color: #0f2c6b;
+  text-underline-offset: 0.2em;
+}

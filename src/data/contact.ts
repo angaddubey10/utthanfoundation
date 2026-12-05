@@ -1,33 +1,36 @@
-export const contactEmail = 'hello.utthanfoundation@gmail.com';
+export const publicPhone = '+917618058814';
+export const contactEmail = 'contact@utthanfoundation.org';
+export const contactCcEmail = 'hello.utthanfoundation@gmail.com';
+export const contactMailto = `mailto:${contactEmail}?cc=${encodeURIComponent(contactCcEmail)}`;
 
-export const emailBody = (message: string, messagePrompt: string) => [
-  'Hello Utthan Foundation,',
-  '',
-  `Website enquiry: ${message}`,
-  '',
-  'NAME: [ENTER YOUR NAME]',
-  'PHONE / WHATSAPP: [ENTER YOUR NUMBER]',
-  `MESSAGE: [${messagePrompt}]`,
-  '',
-  'Thank you.',
-].join('\n');
-
-export interface EmailDraft {
-  subject: string;
-  body: string;
+export interface EnquiryAction {
+  label: string;
+  message: string;
+  messagePrompt: string;
 }
 
-export const emailDraftLinks = ({ subject, body }: EmailDraft) => ({
-  app: `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body.replace(/\r?\n/g, '\r\n'))}`,
-  gmail: `https://mail.google.com/mail/u/0/?${new URLSearchParams({
-    tf: 'cm',
-    to: contactEmail,
-    su: subject,
-    body,
-  })}`,
-});
-
-export const generalContactDraft: EmailDraft = {
-  subject: 'Website enquiry | Utthan Foundation',
-  body: emailBody('I would like to connect and explore your work.', 'WRITE YOUR MESSAGE'),
+export const generalEnquiry: EnquiryAction = {
+  label: 'Website enquiry',
+  message: 'I’d like to know more about your programmes and how I can get involved.',
+  messagePrompt: 'WRITE YOUR MESSAGE',
 };
+
+export function emailDraftLinks(subject: string, { message, messagePrompt }: EnquiryAction) {
+  const body = [
+    'Hello Utthan Foundation,', '', `Website enquiry: ${message}`, '',
+    'NAME: [ENTER YOUR NAME]', 'PHONE / WHATSAPP: [ENTER YOUR NUMBER]',
+    `MESSAGE: [${messagePrompt}]`, '', 'Thank you.',
+  ].join('\r\n');
+  return {
+    app: `${contactMailto}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+    gmail: `https://mail.google.com/mail/u/0/?${new URLSearchParams({ tf: 'cm', to: contactEmail, cc: contactCcEmail, su: subject, body })}`,
+  };
+}
+
+export function whatsAppHref(message: string, mobile: boolean) {
+  const phone = publicPhone.slice(1);
+  const text = encodeURIComponent(`Hello Utthan Foundation! ${message}`);
+  return mobile
+    ? `https://wa.me/${phone}?text=${text}`
+    : `https://web.whatsapp.com/send?phone=${phone}&text=${text}`;
+}

@@ -58,14 +58,19 @@ The built files will be in the `dist` directory.
 
 ## Programme pages
 
-The homepage previews all four initiatives. `/programmes/` is the directory for comparing
+The homepage previews each initiative with a linked title, its illustration and a short description.
+`/programmes/` is the directory for comparing
 who each programme is for and what it covers. Directory cards lead with the programme title.
 Detail pages open with the full-width title and programme illustration.
 Section headings sit beside the text on desktop and above it on mobile.
 The breadcrumb links back to the directory. These views and the footer share `src/data/programmes.ts`.
-Each programme keeps its primary enquiry button next to the instructions for that enquiry,
-with a separate volunteer link below the card. General email and
-phone enquiries remain available through the site's contact area.
+Each programme offers Email and WhatsApp next to its enquiry instructions and again
+for its separate volunteer action below the card. The homepage contact area offers
+the same two options for general enquiries. All email links prefill
+`contact@utthanfoundation.org` as To and `hello.utthanfoundation@gmail.com` as Cc.
+Both addresses are shown in that order and open the visitor's email app.
+The shared Call / WhatsApp number is click-to-call.
+The full-width “Follow us” row pairs platform icons with text links to the same profiles as the footer.
 
 - `/programmes/one-on-one-mentorship/`
 - `/programmes/career-guidance-workshop/`
@@ -79,20 +84,13 @@ and `tuition-centre` paths under `/programmes/`, as well as previous
 `/#/programmes/<slug>` links, redirect to the corresponding current URL. Existing
 homepage anchors (`/#home`, `/#about`, `/#programs`, `/#contact`) remain available.
 
-On phones, email links use `mailto:` to ask the device's email app to open a draft.
-This can be Gmail if the visitor has selected it, another email app, or an app chooser.
-Each mobile action also offers **Use Gmail in browser** if no mail app is configured.
-Desktop links continue to open Gmail in a new tab. Both options prefill the same
-Foundation recipient, subject and editable message. Programme messages are specific to student
-interest, volunteer roles, college/AI session requests or family enquiries about local evening classes. General
-contact links use a website enquiry template. Templates include contact-detail
-placeholders for name, phone/WhatsApp and one context-specific message; visitors
-review and send the message themselves. Bracketed uppercase prompts identify what
-to fill in; Gmail compose URLs prefill plain text, not rich-text bold formatting.
-Browser links use Gmail's `tf=cm` prefilled compose view. Gmail controls the composer layout;
-this may appear as a standalone page rather than an inbox dialog.
-Gmail sign-in may be required; prefilled compose links may not work
-in every mobile browser. There is no submission backend or confirmed booking.
+Email opens a Gmail draft on desktop. On mobile it opens the device’s email app,
+with a Gmail-in-browser fallback. WhatsApp opens WhatsApp Web on desktop and uses
+`wa.me` on mobile to hand off to the app when available. Both channels prefill
+an editable message for the selected action, such as hosting a college workshop or
+volunteering as a speaker. Nothing is sent until the visitor presses Send.
+WhatsApp and click-to-call links share the public number in `src/data/contact.ts`.
+The Email button uses [Google’s multicolour Gmail icon](https://www.gstatic.com/images/branding/product/2x/gmail_2020q4_48dp.png), served locally. The WhatsApp button uses the WhatsApp mark from Simple Icons via `react-icons`.
 
 Programme artwork in `public/images/programmes` consists of optimised, AI-generated
 illustrations of intended learning settings, not photographs of Foundation events.
@@ -156,7 +154,7 @@ This project is licensed under the MIT License.
 ## Contact
 
 For questions or support, please contact:
-- Email: hello.utthanfoundation@gmail.com
+- [Email, WhatsApp or call Utthan Foundation](https://utthanfoundation.org/#contact): contact@utthanfoundation.org · +91 76180 58814
 - Website: https://utthanfoundation.org/
 
 ---

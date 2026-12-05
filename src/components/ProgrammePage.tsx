@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { FaCircleInfo } from 'react-icons/fa6';
-import { enquiryDraft, programmeHref, programmes } from '../data/programmes';
+import { programmeHref, programmes } from '../data/programmes';
 import type { Programme } from '../data/programmes';
-import EmailDraftLink from './EmailDraftLink';
+import EnquiryLinks from './EnquiryLinks';
 import ProgrammeBreadcrumb from './ProgrammeBreadcrumb';
 import './ProgrammePage.css';
 
@@ -34,14 +34,14 @@ function EnquiryHint() {
       onPointerLeave={() => {
         if (state === 'preview' && !container.current?.contains(document.activeElement)) setState('closed');
       }}>
-      <button type="button" aria-label="About this email link" aria-controls="enquiry-hint-text"
+      <button type="button" aria-label="About these contact options" aria-controls="enquiry-hint-text"
         aria-expanded={open} aria-describedby={open ? 'enquiry-hint-text' : undefined}
         onFocus={preview} onBlur={() => setState('closed')}
         onClick={() => setState((current) => current === 'pinned' ? 'closed' : 'pinned')}>
         <FaCircleInfo aria-hidden="true" />
       </button>
       <span id="enquiry-hint-text" role="tooltip" hidden={!open}>
-        Opens a prefilled email draft for you to review before sending.
+        Email and WhatsApp both open an editable message. Nothing is sent until you choose Send.
       </span>
     </span>
   );
@@ -56,23 +56,23 @@ function ProgrammeEnquiry({ programme }: { programme: Programme }) {
         <h2 id="enquiry-title" tabIndex={-1}>{enquiry.title}</h2>
         <div className="programme-section-body">
           {enquiry.details.map(({ label, text }) => <p key={label}><strong>{label}:</strong> {text}</p>)}
+          <h3 className="programme-action-label">{primary.label}</h3>
           <div className="programme-primary-action">
-            <EmailDraftLink className="programme-button" draft={enquiryDraft(programme.title, primary)}>
-              {primary.label}
-            </EmailDraftLink>
+            <EnquiryLinks action={primary} subject={`${programme.title}: ${primary.label}`} />
             <EnquiryHint />
           </div>
         </div>
       </section>
       {secondary.length > 0 && (
-        <p className="programme-volunteer-invitation">
-          {enquiry.volunteerPrompt}{' '}
+        <div className="programme-volunteer-invitation">
+          <p>{enquiry.volunteerPrompt}</p>
           {secondary.map((action) => (
-            <EmailDraftLink key={action.label} className="programme-link" draft={enquiryDraft(programme.title, action)}>
-              {action.label}<span aria-hidden="true">&nbsp;&rarr;</span>
-            </EmailDraftLink>
+            <div key={action.label}>
+              <h3 className="programme-action-label">{action.label}</h3>
+              <EnquiryLinks action={action} subject={`${programme.title}: ${action.label}`} />
+            </div>
           ))}
-        </p>
+        </div>
       )}
     </>
   );

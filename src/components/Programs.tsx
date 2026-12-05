@@ -11,11 +11,13 @@ const Programs = () => (
       </p>
       <ul className="programs-grid programme-preview">
         {programmes.map((programme) => (
-          <li key={programme.slug}>
+          <li className="program-card" key={programme.slug}>
             <h3 className="program-title">
               <a className="programme-link" href={programmeHref(programme.slug)}>{programme.title}</a>
             </h3>
-            <p>{programme.summary}</p>
+            <img className="program-image" src={programme.image} alt={programme.imageAlt}
+              width="1200" height="675" loading="lazy" />
+            <p>{programme.previewText}</p>
           </li>
         ))}
       </ul>

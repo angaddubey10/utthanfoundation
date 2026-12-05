@@ -1,46 +1,42 @@
 import './Contact.css';
-import { contactEmail, generalContactDraft } from '../data/contact';
-import EmailDraftLink from './EmailDraftLink';
+import { contactCcEmail, contactEmail, contactMailto, generalEnquiry, publicPhone } from '../data/contact';
+import { socialLinks } from '../data/socialLinks';
+import EnquiryLinks from './EnquiryLinks';
 
 const Contact = () => {
   return (
-    <section id="contact" className="contact" tabIndex={-1}>
+    <section id="contact" className="contact" aria-labelledby="contact-title" tabIndex={-1}>
       <div className="contact-container">
-        <h2 className="section-title">Get In Touch</h2>
-        <p className="section-subtitle">
-          Have questions or want to support our cause? We'd love to hear from you
-        </p>
-
-        <div className="contact-content">
-          <div className="contact-info">
-            <div className="info-card">
-              <div className="info-icon">📬</div>
-              <h3>Email Us</h3>
-              <p>
-                <EmailDraftLink draft={generalContactDraft}>{contactEmail}</EmailDraftLink>
-              </p>
-              <p>Review the prefilled enquiry before sending. Gmail in your browser may require sign-in.</p>
-            </div>
-
-            <div className="info-card">
-              <div className="info-icon">📞</div>
-              <h3>Call / WhatsApp</h3>
-              <p><a href="tel:+919452784478">+91-9452-784478</a></p>
-            </div>
-
-            <div className="info-card">
-              <div className="info-icon">🕒</div>
-              <h3>Working Hours</h3>
-              <p>Monday - Saturday: 9:00 AM - 6:00 PM</p>
-            </div>
-
-            <div className="info-card">
-              <div className="info-icon">📍</div>
-              <h3>Our Presence</h3>
-              <p>Lucknow, Varanasi, Ballia, Noida - Delhi NCR, India</p>
-            </div>
-          </div>
+        <div className="contact-intro">
+          <h2 id="contact-title">Contact us</h2>
+          <p>Ask about a programme or volunteering.</p>
+          <EnquiryLinks action={generalEnquiry} subject="Website enquiry | Utthan Foundation" />
         </div>
+        <dl className="contact-details">
+          <dt>Email (To)</dt>
+          <dd><a href={contactMailto}>{contactEmail}</a></dd>
+          <dt>Cc</dt>
+          <dd><a href={contactMailto}>{contactCcEmail}</a></dd>
+          <dt>Call / WhatsApp</dt>
+          <dd><a href={`tel:${publicPhone}`} aria-label={`Call ${publicPhone}`}>{publicPhone}</a></dd>
+          <dt>Hours</dt>
+          <dd>Mon–Sat, 9 am–6 pm IST</dd>
+          <dt>Locations</dt>
+          <dd>Lucknow, Varanasi, Ballia and Noida (Delhi NCR), India</dd>
+        </dl>
+        <nav className="contact-social" aria-labelledby="contact-social-title">
+          <h3 id="contact-social-title">Follow us</h3>
+          <ul>
+            {socialLinks.map(({ brand, label, href, Icon }) => (
+              <li key={href}>
+                <a href={href} target="_blank" rel="noopener noreferrer">
+                  <Icon size={22} className={`contact-icon-${brand}`} aria-hidden="true" />
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
     </section>
   );

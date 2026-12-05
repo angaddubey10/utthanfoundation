@@ -1,15 +1,7 @@
 import './Footer.css';
-import { FaFacebookF, FaInstagram, FaLinkedinIn, FaXTwitter, FaYoutube } from 'react-icons/fa6';
 import logo from '../assets/logo/utthan-logo-horizontal-colour-reverse.png';
 import { programmeHref, programmes, programmesPath } from '../data/programmes';
-
-const socialLinks = [
-  { label: 'Facebook', href: 'https://www.facebook.com/utthanfoundatn', Icon: FaFacebookF },
-  { label: 'Instagram', href: 'https://www.instagram.com/utthanfoundatn/', Icon: FaInstagram },
-  { label: 'X (Twitter)', href: 'https://x.com/UtthanFoundatn', Icon: FaXTwitter },
-  { label: 'YouTube', href: 'https://www.youtube.com/@Utthan-Foundation', Icon: FaYoutube },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/company/utthan-foundation/', Icon: FaLinkedinIn },
-];
+import { socialLinks } from '../data/socialLinks';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
