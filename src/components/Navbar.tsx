@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { programmesPath } from '../data/programmes';
+import { careersPath } from '../data/careers';
 import './Navbar.css';
 import logo from '../assets/logo/utthan-logo-horizontal-colour-reverse.png';
 
-const Navbar = ({ isDirectory }: { isDirectory: boolean }) => {
+const Navbar = ({ isDirectory, isCareers }: { isDirectory: boolean; isCareers: boolean }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const toggleMenu = () => {
@@ -30,6 +31,8 @@ const Navbar = ({ isDirectory }: { isDirectory: boolean }) => {
           <li><a href="/#about" onClick={() => setIsMenuOpen(false)}>About Us</a></li>
           <li><a href={programmesPath} aria-current={isDirectory ? 'page' : undefined}
             onClick={() => setIsMenuOpen(false)}>Our Programmes</a></li>
+          <li><a href={careersPath} aria-current={isCareers ? 'page' : undefined}
+            onClick={() => setIsMenuOpen(false)}>Careers</a></li>
           <li><a href="/#contact" onClick={() => setIsMenuOpen(false)}>Contact</a></li>
         </ul>
       </div>

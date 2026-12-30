@@ -8,6 +8,7 @@ A responsive website for Utthan Foundation’s education and guidance programmes
 - **Career Guidance Workshop** - A free, 60-minute college workshop exploring entry-level roles
 - **Build Your AI Skills** - Interactive group sessions where learners share questions, try AI tools together and compare results with guidance from an AI expert
 - **Community Education Centre** - In-person evening learning support for schoolchildren whose families cannot afford private tuition
+- **Careers** - Current openings with role details and a direct application form
 - 📱 **Fully Responsive** - Mobile-friendly design for all devices
 - 🎨 **Modern UI** - Clean, accessible interface with smooth animations
 
@@ -99,6 +100,19 @@ The existing Foundation logo is unchanged.
 The About section presents Vision before Mission, with generated concept illustrations
 in `public/images/about` and the existing explanatory copy.
 Homepage order: Hero, About with Vision and Mission, Programmes, Core Values, then Contact.
+
+## Careers page
+
+`/careers/` lists the College Partnerships Associate opening, with part-time and
+full-time options, negotiable pay, responsibilities, requirements and the application
+form. It is linked from the main navigation and footer.
+
+Job details and page metadata live in `src/data/careers.ts`. The Vite build emits
+`dist/careers/index.html` with its own title, description, canonical URL and sharing
+metadata, so direct links and refreshes work on GitHub Pages.
+
+The application form is managed separately. Keep its description, availability
+questions and pay wording aligned with the role before promoting a vacancy.
 
 ## Deployment to GitHub Pages
 

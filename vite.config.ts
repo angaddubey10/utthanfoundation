@@ -1,10 +1,12 @@
 import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import { directoryPath, programmeHref, programmes, programmesPath } from './src/data/programmes'
+import { careersMetadata, careersPath } from './src/data/careers'
 
 const pages = [
   { path: '/', title: 'Utthan Foundation', description: "Explore Utthan Foundation's programmes in mentorship, career guidance, practical AI learning and academic support." },
   { path: programmesPath, title: 'Our Programmes | Utthan Foundation', description: 'Explore our education and guidance programmes, who they are for, what they cover and how to enquire.' },
+  { path: careersPath, ...careersMetadata },
   ...programmes.map((p) => ({
     path: programmeHref(p.slug),
     title: `${p.title} | Utthan Foundation`,
