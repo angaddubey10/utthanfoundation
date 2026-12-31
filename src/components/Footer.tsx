@@ -2,6 +2,7 @@ import './Footer.css';
 import logo from '../assets/logo/utthan-logo-horizontal-colour-reverse.png';
 import { programmeHref, programmes, programmesPath } from '../data/programmes';
 import { socialLinks } from '../data/socialLinks';
+import { careersPath } from '../data/careers';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -24,6 +25,7 @@ const Footer = () => {
               <li><a href="/">Home</a></li>
               <li><a href="/#about">About Us</a></li>
               <li><a href={programmesPath}>Our Programmes</a></li>
+              <li><a href={careersPath}>Careers</a></li>
               <li><a href="/#contact">Contact</a></li>
             </ul>
           </div>

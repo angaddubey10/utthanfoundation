@@ -8,6 +8,7 @@ A responsive website for Utthan Foundation’s education and guidance programmes
 - **Career Guidance Workshop** - A free, 60-minute college workshop exploring entry-level roles
 - **Build Your AI Skills** - Interactive group sessions where learners share questions, try AI tools together and compare results with guidance from an AI expert
 - **Community Education Centre** - In-person evening learning support for schoolchildren whose families cannot afford private tuition
+- **Careers** - Current openings with role details and a direct application form
 - 📱 **Fully Responsive** - Mobile-friendly design for all devices
 - 🎨 **Modern UI** - Clean, accessible interface with smooth animations
 
@@ -99,6 +100,35 @@ The existing Foundation logo is unchanged.
 The About section presents Vision before Mission, with generated concept illustrations
 in `public/images/about` and the existing explanatory copy.
 Homepage order: Hero, About with Vision and Mission, Programmes, Core Values, then Contact.
+
+## Careers page
+
+`/careers/` lists the College Partnerships Associate and Events Coordinator - College
+Events openings, with part-time pay of INR 8,000-15,000/month gross for
+15-20 hours/week and negotiable full-time pay,
+responsibilities, requirements and the same application form. A left-hand list selects
+the role shown in the right-hand details pane, with the first opening selected on
+landing. Each role has its own URL; the list stacks above the details on mobile.
+Role links support direct sharing, refresh and browser back/forward navigation.
+The Careers page is linked from the main navigation and footer.
+Its breadcrumbs and compact "Join us to make a difference" banner stay together
+below the main navigation while scrolling; the desktop openings list sits below them.
+On viewports 500px high or shorter, both scroll normally so the pinned content does
+not crowd the job details in landscape or zoomed views.
+
+- `/careers/college-partnerships-associate/`
+- `/careers/events-coordinator/`
+
+Previous `/careers/#<role-slug>` links redirect to the corresponding role page.
+
+Job details and page metadata live in `src/data/careers.ts`. The Vite build emits
+directory indexes for `/careers/` and each role, with their own title, description,
+canonical URL and sharing metadata, so direct links and refreshes work on GitHub Pages.
+Each role's `metaDescription` summarises the vacancy rather than its programme.
+
+The application form is managed separately. Keep its description, availability
+questions and pay wording aligned with both roles before promoting the vacancies,
+and include a role-preference question so applicants can identify their interest.
 
 ## Deployment to GitHub Pages
 
