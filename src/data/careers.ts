@@ -9,6 +9,7 @@ export const careersMetadata = {
 export const collegePartnershipsRole = {
   slug: 'college-partnerships-associate',
   title: 'College Partnerships Associate',
+  metaDescription: 'Join Utthan Foundation as a College Partnerships Associate in Noida. Part-time or full-time, helping colleges host free career-guidance workshops.',
   introduction: 'Our immediate focus is a free, one-hour Career Guidance Workshop, where industry professionals help students understand entry-level roles, practical skills and career paths.',
   facts: [
     { label: 'Location', text: 'Noida. Hybrid, with campus visits across Noida, Greater Noida and Ghaziabad.' },
@@ -59,6 +60,7 @@ export const collegePartnershipsRole = {
 export const eventsCoordinatorRole = {
   slug: 'events-coordinator',
   title: 'Events Coordinator - College Events',
+  metaDescription: 'Join Utthan Foundation as an Events Coordinator in Noida. Part-time or full-time, planning and hosting free workshops and learning events at colleges.',
   introduction: 'Help plan and host free career-guidance workshops and other learning events at colleges. Work with the college partnerships team, faculty, speakers and volunteers to turn an agreed session into a well-run event.',
   facts: collegePartnershipsRole.facts,
   responsibilities: [

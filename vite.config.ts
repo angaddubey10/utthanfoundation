@@ -10,7 +10,7 @@ const pages = [
   ...careersRoles.map((role) => ({
     path: careerHref(role.slug),
     title: `${role.title} | Utthan Foundation`,
-    description: role.introduction,
+    description: role.metaDescription,
   })),
   ...programmes.map((p) => ({
     path: programmeHref(p.slug),

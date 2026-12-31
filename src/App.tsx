@@ -49,7 +49,7 @@ function App() {
         mainRef.current?.focus({ preventScroll: true })
         mainRef.current?.scrollIntoView()
       }}>Skip to content</a>
-      <Navbar isDirectory={isDirectory} isCareers={isCareers} />
+      <Navbar isDirectory={isDirectory} careersCurrent={isCareers ? careerRole ? 'true' : 'page' : undefined} />
       <main id="main-content" ref={mainRef} tabIndex={-1}>
         {isHome ? (
           <>

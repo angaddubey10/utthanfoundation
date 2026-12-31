@@ -173,3 +173,14 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+@media (max-height: 500px) {
+  .careers-top,
+  .careers-openings {
+    position: static;
+  }
+
+  .careers-role {
+    scroll-margin-top: calc(var(--header-height) + 1rem);
+  }
+}

@@ -113,6 +113,8 @@ Role links support direct sharing, refresh and browser back/forward navigation.
 The Careers page is linked from the main navigation and footer.
 Its breadcrumbs and compact "Join us to make a difference" banner stay together
 below the main navigation while scrolling; the desktop openings list sits below them.
+On viewports 500px high or shorter, both scroll normally so the pinned content does
+not crowd the job details in landscape or zoomed views.
 
 - `/careers/college-partnerships-associate/`
 - `/careers/events-coordinator/`
@@ -122,6 +124,7 @@ Previous `/careers/#<role-slug>` links redirect to the corresponding role page.
 Job details and page metadata live in `src/data/careers.ts`. The Vite build emits
 directory indexes for `/careers/` and each role, with their own title, description,
 canonical URL and sharing metadata, so direct links and refreshes work on GitHub Pages.
+Each role's `metaDescription` summarises the vacancy rather than its programme.
 
 The application form is managed separately. Keep its description, availability
 questions and pay wording aligned with both roles before promoting the vacancies,
