@@ -105,8 +105,11 @@ Homepage order: Hero, About with Vision and Mission, Programmes, Core Values, th
 
 `/careers/` lists the College Partnerships Associate and Events Coordinator - College
 Events openings, with part-time and full-time options, negotiable pay,
-responsibilities, requirements and the same application form. Role links at the top
-lead to each opening. The page is linked from the main navigation and footer.
+responsibilities, requirements and the same application form. A left-hand list selects
+the role shown in the right-hand details pane, with the first opening selected on
+landing. The list stacks above the details on mobile. Role links support direct
+sharing, refresh and browser back/forward navigation. The page is linked from the
+main navigation and footer.
 
 Job details and page metadata live in `src/data/careers.ts`. The Vite build emits
 `dist/careers/index.html` with its own title, description, canonical URL and sharing

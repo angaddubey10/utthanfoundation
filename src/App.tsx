@@ -22,10 +22,10 @@ function App() {
   const programme = programmes.find((item) => programmeHref(item.slug) === path)
 
   useEffect(() => {
-    if (!isHome && !isCareers) return
+    if (!isHome) return
     const followHash = () => {
       const { hash } = window.location
-      if (isHome && /^#\/programmes(?:\/|$)/.test(hash)) {
+      if (/^#\/programmes(?:\/|$)/.test(hash)) {
         const slug = hash.slice('#/programmes'.length).replace(/^\/|\/$/g, '')
         const match = programmes.find((item) => item.slug === slug || item.previousSlug === slug)
         const destination = !slug ? programmesPath : match ? programmeHref(match.slug) : '/404.html'
@@ -39,7 +39,7 @@ function App() {
     followHash()
     window.addEventListener('hashchange', followHash)
     return () => window.removeEventListener('hashchange', followHash)
-  }, [isHome, isCareers])
+  }, [isHome])
 
   return (
     <>

@@ -1,8 +1,27 @@
+import { useEffect, useRef, useState } from 'react';
 import { careersRoles } from '../data/careers';
 import './ProgrammePage.css';
 import './CareersPage.css';
 
-const CareersPage = () => (
+const roleFromHash = () => careersRoles.find((role) => `#${role.slug}` === window.location.hash) ?? careersRoles[0];
+
+const CareersPage = () => {
+  const [role, setRole] = useState(roleFromHash);
+  const detailsRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const followHash = () => setRole(roleFromHash());
+    window.addEventListener('hashchange', followHash);
+    return () => window.removeEventListener('hashchange', followHash);
+  }, []);
+
+  useEffect(() => {
+    if (window.location.hash === `#${role.slug}`) {
+      detailsRef.current?.scrollIntoView({ block: 'start' });
+    }
+  }, [role]);
+
+  return (
   <div className="programme-page careers-page">
     <div className="programme-container careers-container">
       <nav className="programme-breadcrumb" aria-label="Breadcrumb">
@@ -19,21 +38,33 @@ const CareersPage = () => (
           Join us to build relationships and host learning events at smaller private and government colleges
           whose students have limited access to industry professionals and career support.
         </p>
-        <nav className="careers-openings" aria-label="Open roles">
+      </header>
+
+      <div className="careers-layout">
+        <nav className="careers-openings" aria-labelledby="open-roles-title">
+          <h2 id="open-roles-title">Open roles ({careersRoles.length})</h2>
           <ul>
-            {careersRoles.map((role) => (
-              <li key={role.slug}><a className="programme-link" href={`#${role.slug}`}>{role.title}</a></li>
+            {careersRoles.map((opening) => (
+              <li key={opening.slug}>
+                <a href={`#${opening.slug}`} aria-current={opening.slug === role.slug ? 'true' : undefined}>
+                  <strong>{opening.title}</strong>
+                  <span>Noida · Hybrid</span>
+                  <span>Part-time or full-time</span>
+                </a>
+              </li>
             ))}
           </ul>
         </nav>
-      </header>
 
-      {careersRoles.map((role) => (
-      <article key={role.slug} id={role.slug} className="careers-role" aria-labelledby={`${role.slug}-title`}>
+      <article ref={detailsRef} id={role.slug} className="careers-role" aria-labelledby={`${role.slug}-title`}>
         <header>
           <p className="programme-eyebrow">Open role</p>
           <h2 id={`${role.slug}-title`}>{role.title}</h2>
           <p>{role.introduction}</p>
+          <a className="programme-button careers-apply-button" href={role.applicationUrl}
+            target="_blank" rel="noopener noreferrer">
+            Complete the application form<span className="sr-only"> (opens in a new tab)</span>
+          </a>
         </header>
 
         <dl className="careers-facts">
@@ -74,17 +105,11 @@ const CareersPage = () => (
           <p>{role.safeguarding}</p>
         </section>
 
-        <section className="careers-section careers-apply" aria-labelledby={`${role.slug}-apply`}>
-          <h3 id={`${role.slug}-apply`}>How to apply</h3>
-          <a className="programme-button" href={role.applicationUrl}
-            target="_blank" rel="noopener noreferrer">
-            Complete the application form<span className="sr-only"> (opens in a new tab)</span>
-          </a>
-        </section>
       </article>
-      ))}
+      </div>
     </div>
   </div>
-);
+  );
+};
 
 export default CareersPage;
