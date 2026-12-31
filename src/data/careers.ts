@@ -13,7 +13,7 @@ export const collegePartnershipsRole = {
     { label: 'Location', text: 'Noida. Hybrid, with campus visits across Noida, Greater Noida and Ghaziabad.' },
     { label: 'Employment', text: 'Part-time or full-time.' },
     { label: 'Hours', text: '15-40 hours per week, depending on the agreed arrangement, including weekday campus visits.' },
-    { label: 'Pay', text: 'Negotiable, based on experience and agreed hours. Approved local travel reimbursed at actual cost monthly.' },
+    { label: 'Pay', text: 'Part-time (15-20 hours/week): INR 8,000-15,000/month gross, based on experience. Full-time: negotiable, based on experience and agreed hours. Approved local travel reimbursed at actual cost monthly.' },
     { label: 'Start', text: 'Immediate / within 2 weeks.' },
   ],
   responsibilities: [

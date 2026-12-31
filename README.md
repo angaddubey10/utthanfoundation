@@ -104,7 +104,8 @@ Homepage order: Hero, About with Vision and Mission, Programmes, Core Values, th
 ## Careers page
 
 `/careers/` lists the College Partnerships Associate and Events Coordinator - College
-Events openings, with part-time and full-time options, negotiable pay,
+Events openings, with part-time pay of INR 8,000-15,000/month gross for
+15-20 hours/week and negotiable full-time pay,
 responsibilities, requirements and the same application form. A left-hand list selects
 the role shown in the right-hand details pane, with the first opening selected on
 landing. The list stacks above the details on mobile. Role links support direct
