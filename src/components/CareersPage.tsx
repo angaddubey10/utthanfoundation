@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { careerHref, careersPath, careersRoles } from '../data/careers';
 import type { CareerRole } from '../data/careers';
 import './ProgrammePage.css';
@@ -6,6 +6,19 @@ import './CareersPage.css';
 
 const CareersPage = ({ role: selectedRole }: { role?: CareerRole }) => {
   const role = selectedRole ?? careersRoles[0];
+  const pageRef = useRef<HTMLDivElement>(null);
+  const topRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const page = pageRef.current;
+    const top = topRef.current;
+    if (!page || !top) return;
+    const updateHeight = () => page.style.setProperty('--careers-top-height', `${top.offsetHeight}px`);
+    updateHeight();
+    const observer = new ResizeObserver(updateHeight);
+    observer.observe(top);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     if (selectedRole) return;
@@ -19,8 +32,9 @@ const CareersPage = ({ role: selectedRole }: { role?: CareerRole }) => {
   }, [selectedRole]);
 
   return (
-  <div className="programme-page careers-page">
+  <div ref={pageRef} className="programme-page careers-page">
     <div className="programme-container careers-container">
+      <div ref={topRef} className="careers-top">
       <nav className="programme-breadcrumb" aria-label="Breadcrumb">
         <ol>
           <li><a href="/">Home</a></li>
@@ -35,13 +49,10 @@ const CareersPage = ({ role: selectedRole }: { role?: CareerRole }) => {
         </ol>
       </nav>
       <header className="directory-intro careers-intro">
-        <h1>Careers at Utthan Foundation</h1>
-        <p>
-          Utthan Foundation is a registered society working to widen access to learning and career guidance.
-          Join us to build relationships and host learning events at smaller private and government colleges
-          whose students have limited access to industry professionals and career support.
-        </p>
+        <h1>Join us to make a difference</h1>
+        <p>Help students access career guidance and meaningful learning opportunities.</p>
       </header>
+      </div>
 
       <div className="careers-layout">
         <nav className="careers-openings" aria-labelledby="open-roles-title">

@@ -111,6 +111,8 @@ the role shown in the right-hand details pane, with the first opening selected o
 landing. Each role has its own URL; the list stacks above the details on mobile.
 Role links support direct sharing, refresh and browser back/forward navigation.
 The Careers page is linked from the main navigation and footer.
+Its breadcrumbs and compact "Join us to make a difference" banner stay together
+below the main navigation while scrolling; the desktop openings list sits below them.
 
 - `/careers/college-partnerships-associate/`
 - `/careers/events-coordinator/`
