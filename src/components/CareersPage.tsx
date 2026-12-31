@@ -102,10 +102,10 @@ const CareersPage = () => {
         </section>
 
         <section className="careers-section careers-apply" aria-labelledby={`${role.slug}-apply`}>
-          <h3 id={`${role.slug}-apply`}>How to apply</h3>
+          <h3 id={`${role.slug}-apply`}>Looking to join us?</h3>
           <a className="programme-button careers-apply-button" href={role.applicationUrl}
             target="_blank" rel="noopener noreferrer">
-            Complete the application form<span className="sr-only"> (opens in a new tab)</span>
+            Apply now<span className="sr-only"> (opens application form in a new tab)</span>
           </a>
         </section>
 

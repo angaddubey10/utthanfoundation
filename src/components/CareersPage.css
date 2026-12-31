@@ -120,11 +120,21 @@
 }
 
 .careers-apply {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
   padding-top: 1.5rem;
   border-top: 1px solid #dce3eb;
 }
 
+.careers-apply h3 {
+  margin: 0;
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
+}
+
 .careers-apply-button {
+  padding: 0.75rem 1rem;
   text-align: center;
 }
 
