@@ -1,4 +1,5 @@
 export const careersPath = '/careers/';
+export const careerHref = (slug: string) => `${careersPath}${slug}/`;
 
 export const careersMetadata = {
   title: 'Careers | Utthan Foundation',
@@ -101,3 +102,4 @@ export const eventsCoordinatorRole = {
 };
 
 export const careersRoles = [collegePartnershipsRole, eventsCoordinatorRole];
+export type CareerRole = (typeof careersRoles)[number];

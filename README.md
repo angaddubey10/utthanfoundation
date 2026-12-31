@@ -108,13 +108,18 @@ Events openings, with part-time pay of INR 8,000-15,000/month gross for
 15-20 hours/week and negotiable full-time pay,
 responsibilities, requirements and the same application form. A left-hand list selects
 the role shown in the right-hand details pane, with the first opening selected on
-landing. The list stacks above the details on mobile. Role links support direct
-sharing, refresh and browser back/forward navigation. The page is linked from the
-main navigation and footer.
+landing. Each role has its own URL; the list stacks above the details on mobile.
+Role links support direct sharing, refresh and browser back/forward navigation.
+The Careers page is linked from the main navigation and footer.
+
+- `/careers/college-partnerships-associate/`
+- `/careers/events-coordinator/`
+
+Previous `/careers/#<role-slug>` links redirect to the corresponding role page.
 
 Job details and page metadata live in `src/data/careers.ts`. The Vite build emits
-`dist/careers/index.html` with its own title, description, canonical URL and sharing
-metadata, so direct links and refreshes work on GitHub Pages.
+directory indexes for `/careers/` and each role, with their own title, description,
+canonical URL and sharing metadata, so direct links and refreshes work on GitHub Pages.
 
 The application form is managed separately. Keep its description, availability
 questions and pay wording aligned with both roles before promoting the vacancies,

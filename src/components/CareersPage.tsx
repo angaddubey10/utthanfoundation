@@ -1,25 +1,22 @@
-import { useEffect, useRef, useState } from 'react';
-import { careersRoles } from '../data/careers';
+import { useEffect } from 'react';
+import { careerHref, careersPath, careersRoles } from '../data/careers';
+import type { CareerRole } from '../data/careers';
 import './ProgrammePage.css';
 import './CareersPage.css';
 
-const roleFromHash = () => careersRoles.find((role) => `#${role.slug}` === window.location.hash) ?? careersRoles[0];
-
-const CareersPage = () => {
-  const [role, setRole] = useState(roleFromHash);
-  const detailsRef = useRef<HTMLElement>(null);
+const CareersPage = ({ role: selectedRole }: { role?: CareerRole }) => {
+  const role = selectedRole ?? careersRoles[0];
 
   useEffect(() => {
-    const followHash = () => setRole(roleFromHash());
-    window.addEventListener('hashchange', followHash);
-    return () => window.removeEventListener('hashchange', followHash);
-  }, []);
-
-  useEffect(() => {
-    if (window.location.hash === `#${role.slug}`) {
-      detailsRef.current?.scrollIntoView({ block: 'start' });
-    }
-  }, [role]);
+    if (selectedRole) return;
+    const followLegacyHash = () => {
+      const match = careersRoles.find((opening) => `#${opening.slug}` === window.location.hash);
+      if (match) window.location.replace(careerHref(match.slug) + window.location.search);
+    };
+    followLegacyHash();
+    window.addEventListener('hashchange', followLegacyHash);
+    return () => window.removeEventListener('hashchange', followLegacyHash);
+  }, [selectedRole]);
 
   return (
   <div className="programme-page careers-page">
@@ -28,7 +25,13 @@ const CareersPage = () => {
         <ol>
           <li><a href="/">Home</a></li>
           <li aria-hidden="true">&rsaquo;</li>
-          <li aria-current="page">Careers</li>
+          {selectedRole ? (
+            <>
+              <li><a href={careersPath}>Careers</a></li>
+              <li aria-hidden="true">&rsaquo;</li>
+              <li aria-current="page">{role.title}</li>
+            </>
+          ) : <li aria-current="page">Careers</li>}
         </ol>
       </nav>
       <header className="directory-intro careers-intro">
@@ -46,7 +49,8 @@ const CareersPage = () => {
           <ul>
             {careersRoles.map((opening) => (
               <li key={opening.slug}>
-                <a href={`#${opening.slug}`} aria-current={opening.slug === role.slug ? 'true' : undefined}>
+                <a href={careerHref(opening.slug)}
+                  aria-current={opening.slug === role.slug ? selectedRole ? 'page' : 'true' : undefined}>
                   <strong>{opening.title}</strong>
                   <span>Noida · Hybrid</span>
                   <span>Part-time or full-time</span>
@@ -56,7 +60,7 @@ const CareersPage = () => {
           </ul>
         </nav>
 
-      <article ref={detailsRef} id={role.slug} className="careers-role" aria-labelledby={`${role.slug}-title`}>
+      <article id={role.slug} className="careers-role" aria-labelledby={`${role.slug}-title`}>
         <header>
           <p className="programme-eyebrow">Open role</p>
           <h2 id={`${role.slug}-title`}>{role.title}</h2>
