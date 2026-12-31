@@ -103,16 +103,18 @@ Homepage order: Hero, About with Vision and Mission, Programmes, Core Values, th
 
 ## Careers page
 
-`/careers/` lists the College Partnerships Associate opening, with part-time and
-full-time options, negotiable pay, responsibilities, requirements and the application
-form. It is linked from the main navigation and footer.
+`/careers/` lists the College Partnerships Associate and Events Coordinator - College
+Events openings, with part-time and full-time options, negotiable pay,
+responsibilities, requirements and the same application form. Role links at the top
+lead to each opening. The page is linked from the main navigation and footer.
 
 Job details and page metadata live in `src/data/careers.ts`. The Vite build emits
 `dist/careers/index.html` with its own title, description, canonical URL and sharing
 metadata, so direct links and refreshes work on GitHub Pages.
 
 The application form is managed separately. Keep its description, availability
-questions and pay wording aligned with the role before promoting a vacancy.
+questions and pay wording aligned with both roles before promoting the vacancies,
+and include a role-preference question so applicants can identify their interest.
 
 ## Deployment to GitHub Pages
 

@@ -2,10 +2,11 @@ export const careersPath = '/careers/';
 
 export const careersMetadata = {
   title: 'Careers | Utthan Foundation',
-  description: 'Join Utthan Foundation as a part-time or full-time College Partnerships Associate in Noida. Explore the role and apply through our application form.',
+  description: 'Explore part-time and full-time openings in college partnerships and event coordination at Utthan Foundation in Noida. Apply through our application form.',
 };
 
 export const collegePartnershipsRole = {
+  slug: 'college-partnerships-associate',
   title: 'College Partnerships Associate',
   introduction: 'Our immediate focus is a free, one-hour Career Guidance Workshop, where industry professionals help students understand entry-level roles, practical skills and career paths.',
   facts: [
@@ -49,6 +50,54 @@ export const collegePartnershipsRole = {
     'Coordination experience is helpful, not required; no existing college network needed.',
   ],
   benefits: "Hands-on experience in college partnerships and the social sector, team mentoring and an experience letter, with a reference on good performance. Hours can be agreed around the role's campus-visit and coordination needs.",
+  scopeNote: 'This is outreach, not admissions sales, fundraising, teaching or one-to-one mentoring.',
   safeguarding: 'Complete our safeguarding briefing before fieldwork. Work through faculty and approved channels, meet students in group settings with faculty informed, and respect student privacy. No private student messaging or promises of jobs, admissions or certificates.',
   applicationUrl: 'https://forms.gle/tn8XodDxFJo8PXVW7',
 };
+
+export const eventsCoordinatorRole = {
+  slug: 'events-coordinator',
+  title: 'Events Coordinator - College Events',
+  introduction: 'Help plan and host free career-guidance workshops and other learning events at colleges. Work with the college partnerships team, faculty, speakers and volunteers to turn an agreed session into a well-run event.',
+  facts: collegePartnershipsRole.facts,
+  responsibilities: [
+    {
+      label: 'Plan each event',
+      text: 'Prepare a checklist covering the date, room, permissions, equipment, materials, volunteers and a backup plan with the college and foundation team.',
+    },
+    {
+      label: 'Coordinate people',
+      text: 'Confirm speakers, faculty contacts and volunteers, share the agenda and make sure everyone knows their role and timing.',
+    },
+    {
+      label: 'Arrange the setup',
+      text: 'Check the room, sound and internet, prepare attendance and feedback forms, and organise joining links for online speakers.',
+    },
+    {
+      label: 'Host on the day',
+      text: 'Welcome students and speakers, introduce the session, manage time and audience questions, and handle practical issues calmly.',
+    },
+    {
+      label: 'Respect consent and privacy',
+      text: 'Coordinate through faculty and approved channels. Take or share photos and recordings only with the required permissions and consent.',
+    },
+    {
+      label: 'Close the loop',
+      text: 'Collect attendance and feedback, share a short event report within three days, and keep the events calendar and approved expense tracker up to date.',
+    },
+  ],
+  requirements: [
+    'Experience organising at least one event, such as a college fest, society programme or volunteer activity.',
+    'Confident Hindi communication and clear written English for invitations and checklists.',
+    'Good organisation, reliable follow-up and calm problem-solving when plans change.',
+    'Comfort with Google Sheets, Google Forms and Google Meet or Zoom.',
+    'Availability for local travel, weekday college events and occasional weekend events by agreement.',
+    'No particular degree is required; practical event experience matters.',
+  ],
+  benefits: 'Hands-on experience in event hosting, logistics and the social sector, team mentoring and an experience letter, with a reference on good performance. Event and planning hours are agreed around the programme calendar.',
+  scopeNote: 'This is event hosting and coordination, not admissions sales, fundraising, teaching or one-to-one mentoring. Industry speakers deliver the workshop content.',
+  safeguarding: collegePartnershipsRole.safeguarding,
+  applicationUrl: collegePartnershipsRole.applicationUrl,
+};
+
+export const careersRoles = [collegePartnershipsRole, eventsCoordinatorRole];

@@ -1,4 +1,4 @@
-import { collegePartnershipsRole } from '../data/careers';
+import { careersRoles } from '../data/careers';
 import './ProgrammePage.css';
 import './CareersPage.css';
 
@@ -16,20 +16,28 @@ const CareersPage = () => (
         <h1>Careers at Utthan Foundation</h1>
         <p>
           Utthan Foundation is a registered society working to widen access to learning and career guidance.
-          We are looking for someone to build relationships with smaller private and government colleges
+          Join us to build relationships and host learning events at smaller private and government colleges
           whose students have limited access to industry professionals and career support.
         </p>
+        <nav className="careers-openings" aria-label="Open roles">
+          <ul>
+            {careersRoles.map((role) => (
+              <li key={role.slug}><a className="programme-link" href={`#${role.slug}`}>{role.title}</a></li>
+            ))}
+          </ul>
+        </nav>
       </header>
 
-      <article className="careers-role" aria-labelledby="college-partnerships-associate">
+      {careersRoles.map((role) => (
+      <article key={role.slug} id={role.slug} className="careers-role" aria-labelledby={`${role.slug}-title`}>
         <header>
           <p className="programme-eyebrow">Open role</p>
-          <h2 id="college-partnerships-associate">{collegePartnershipsRole.title}</h2>
-          <p>{collegePartnershipsRole.introduction}</p>
+          <h2 id={`${role.slug}-title`}>{role.title}</h2>
+          <p>{role.introduction}</p>
         </header>
 
         <dl className="careers-facts">
-          {collegePartnershipsRole.facts.map(({ label, text }) => (
+          {role.facts.map(({ label, text }) => (
             <div key={label}>
               <dt>{label}</dt>
               <dd>{text}</dd>
@@ -37,43 +45,44 @@ const CareersPage = () => (
           ))}
         </dl>
 
-        <section className="careers-section" aria-labelledby="responsibilities-title">
-          <h3 id="responsibilities-title">What you'll do</h3>
+        <section className="careers-section" aria-labelledby={`${role.slug}-responsibilities`}>
+          <h3 id={`${role.slug}-responsibilities`}>What you'll do</h3>
           <ul>
-            {collegePartnershipsRole.responsibilities.map(({ label, text }) => (
+            {role.responsibilities.map(({ label, text }) => (
               <li key={label}><strong>{label}:</strong> {text}</li>
             ))}
           </ul>
-          <p>This is outreach, not admissions sales, fundraising, teaching or one-to-one mentoring.</p>
+          <p>{role.scopeNote}</p>
         </section>
 
-        <section className="careers-section" aria-labelledby="requirements-title">
-          <h3 id="requirements-title">What you'll bring</h3>
+        <section className="careers-section" aria-labelledby={`${role.slug}-requirements`}>
+          <h3 id={`${role.slug}-requirements`}>What you'll bring</h3>
           <ul>
-            {collegePartnershipsRole.requirements.map((requirement) => (
+            {role.requirements.map((requirement) => (
               <li key={requirement}>{requirement}</li>
             ))}
           </ul>
         </section>
 
-        <section className="careers-section" aria-labelledby="benefits-title">
-          <h3 id="benefits-title">What you'll gain</h3>
-          <p>{collegePartnershipsRole.benefits}</p>
+        <section className="careers-section" aria-labelledby={`${role.slug}-benefits`}>
+          <h3 id={`${role.slug}-benefits`}>What you'll gain</h3>
+          <p>{role.benefits}</p>
         </section>
 
-        <section className="careers-section" aria-labelledby="safeguarding-title">
-          <h3 id="safeguarding-title">Working with students</h3>
-          <p>{collegePartnershipsRole.safeguarding}</p>
+        <section className="careers-section" aria-labelledby={`${role.slug}-safeguarding`}>
+          <h3 id={`${role.slug}-safeguarding`}>Working with students</h3>
+          <p>{role.safeguarding}</p>
         </section>
 
-        <section className="careers-section careers-apply" aria-labelledby="apply-title">
-          <h3 id="apply-title">How to apply</h3>
-          <a className="programme-button" href={collegePartnershipsRole.applicationUrl}
+        <section className="careers-section careers-apply" aria-labelledby={`${role.slug}-apply`}>
+          <h3 id={`${role.slug}-apply`}>How to apply</h3>
+          <a className="programme-button" href={role.applicationUrl}
             target="_blank" rel="noopener noreferrer">
             Complete the application form<span className="sr-only"> (opens in a new tab)</span>
           </a>
         </section>
       </article>
+      ))}
     </div>
   </div>
 );
