@@ -119,8 +119,12 @@
   color: #236b37;
 }
 
+.careers-apply {
+  padding-top: 1.5rem;
+  border-top: 1px solid #dce3eb;
+}
+
 .careers-apply-button {
-  margin-top: 1rem;
   text-align: center;
 }
 

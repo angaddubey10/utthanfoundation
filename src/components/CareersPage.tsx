@@ -61,10 +61,6 @@ const CareersPage = () => {
           <p className="programme-eyebrow">Open role</p>
           <h2 id={`${role.slug}-title`}>{role.title}</h2>
           <p>{role.introduction}</p>
-          <a className="programme-button careers-apply-button" href={role.applicationUrl}
-            target="_blank" rel="noopener noreferrer">
-            Complete the application form<span className="sr-only"> (opens in a new tab)</span>
-          </a>
         </header>
 
         <dl className="careers-facts">
@@ -103,6 +99,14 @@ const CareersPage = () => {
         <section className="careers-section" aria-labelledby={`${role.slug}-safeguarding`}>
           <h3 id={`${role.slug}-safeguarding`}>Working with students</h3>
           <p>{role.safeguarding}</p>
+        </section>
+
+        <section className="careers-section careers-apply" aria-labelledby={`${role.slug}-apply`}>
+          <h3 id={`${role.slug}-apply`}>How to apply</h3>
+          <a className="programme-button careers-apply-button" href={role.applicationUrl}
+            target="_blank" rel="noopener noreferrer">
+            Complete the application form<span className="sr-only"> (opens in a new tab)</span>
+          </a>
         </section>
 
       </article>
